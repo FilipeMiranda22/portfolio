@@ -38,10 +38,11 @@ const About = () => {
               href="https://drive.google.com/file/d/1i_0iIIsIDuhDZH5vPQybBLF4uN0SQ8Ix/view?usp=sharing"
               className="button"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               Visualizar Cv
-              <span className="button_icon">
+              <span className="sr-only"> (abre em nova aba)</span>
+              <span className="button_icon" aria-hidden="true">
                 <FaDownload />
               </span>
             </a>

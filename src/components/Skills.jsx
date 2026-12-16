@@ -55,6 +55,8 @@ const Skills = () => {
                 key={title}
                 variants={itemVariants}
                 whileHover={{ scale: 1.04 }}
+                role="img"
+                aria-label={`${title}: ${percentage}%`}
               >
                 <div className="progress_circle">
                   <CircularProgressbar
@@ -64,10 +66,12 @@ const Skills = () => {
                   />
                 </div>
                 <div className="title_group">
-                  <h3 className="skills_title" title={title}>
+                  <span className="skills_title" title={title}>
                     {title}
-                  </h3>
-                  <div className="skills_icon">{icon}</div>
+                  </span>
+                  <div className="skills_icon" aria-hidden="true">
+                    {icon}
+                  </div>
                 </div>
               </motion.div>
             ))}

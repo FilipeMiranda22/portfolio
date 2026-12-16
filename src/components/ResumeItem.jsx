@@ -17,7 +17,7 @@ const ResumeItem = ({ icon, year, title, desc, delay = 0, file }) => {
       }}
       whileHover={{ scale: 1.03 }}
     >
-        <div className="resume_icon">{icon}</div>
+        <div className="resume_icon" aria-hidden="true">{icon}</div>
         <span className="resume_date">{year}</span>
         <h4 className="resume_subtitle">{parse(title)}</h4>
         <p className="resume_description">{desc}</p>
@@ -27,10 +27,13 @@ const ResumeItem = ({ icon, year, title, desc, delay = 0, file }) => {
             className="resume_file"
             href={file.href}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             <FiFileText aria-hidden="true" />
-            <span>{file.label}</span>
+            <span>
+              {file.label}
+              <span className="sr-only"> (abre em nova aba)</span>
+            </span>
             <FiExternalLink aria-hidden="true" />
           </a>
         )}

@@ -14,7 +14,7 @@ const Experience = () => {
       <div className="resume_container grid">
         <div className="resume_data">
           <Reveal as="h3" className="resume_heading">
-            <FaBriefcase />
+            <FaBriefcase aria-hidden="true" />
             Experiência Profissional
           </Reveal>
           {resume.map((val, index) => {
@@ -26,7 +26,7 @@ const Experience = () => {
 
         <div className="resume_data">
           <Reveal as="h3" className="resume_heading" delay={0.08}>
-            <FaGraduationCap />
+            <FaGraduationCap aria-hidden="true" />
             Formação Acadêmica
           </Reveal>
           {resume.map((val, index) => {

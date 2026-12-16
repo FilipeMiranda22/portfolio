@@ -66,42 +66,42 @@ export const links = [
   {
     id: 1,
     name: "Início",
-    icon: <FaHome className="nav_icon" />,
+    icon: <FaHome className="nav_icon" aria-hidden="true" />,
     path: "#home",
   },
 
   {
     id: 2,
     name: "Sobre",
-    icon: <FaUser className="nav_icon" />,
+    icon: <FaUser className="nav_icon" aria-hidden="true" />,
     path: "#about",
   },
 
   {
     id: 3,
     name: "Experiência",
-    icon: <FaBriefcase className="nav_icon" />,
+    icon: <FaBriefcase className="nav_icon" aria-hidden="true" />,
     path: "#experience",
   },
 
   {
     id: 4,
     name: "Projetos",
-    icon: <FaCode className="nav_icon" />,
+    icon: <FaCode className="nav_icon" aria-hidden="true" />,
     path: "#projects",
   },
 
   {
     id: 5,
     name: "Certificados",
-    icon: <FaCertificate className="nav_icon" />,
+    icon: <FaCertificate className="nav_icon" aria-hidden="true" />,
     path: "#certificates",
   },
 
   {
     id: 6,
     name: "Contato",
-    icon: <FaEnvelopeOpen className="nav_icon" />,
+    icon: <FaEnvelopeOpen className="nav_icon" aria-hidden="true" />,
     path: "#contact",
   },
 ];
@@ -195,7 +195,7 @@ export const resume = [
   {
     id: 1,
     category: "experience",
-    icon: <FaBriefcase />,
+    icon: <FaBriefcase aria-hidden="true" />,
     year: "Fev 2024 - Dez 2026",
     title: "Desenvolvedor de Software Júnior (Nível 3) <span> Atuk </span>",
     desc: "Desenvolvi aplicações Full-Stack para web e mobile com Laravel, React, React Native e TypeScript. Fui responsável técnico por um projeto, tomando decisões de arquitetura e de regras de negócio. Também atuei em integrações com APIs, MySQL, Redis, Docker e serviços externos.",
@@ -207,7 +207,7 @@ export const resume = [
   {
     id: 2,
     category: "experience",
-    icon: <FaBriefcase />,
+    icon: <FaBriefcase aria-hidden="true" />,
     year: "2020 - 2021",
     title: "Atendente de Telemarketing <span> Orbitall by Stefanini </span>",
     desc: "Atuei no atendimento e suporte a clientes, desenvolvendo comunicação clara, escuta ativa e resolução de problemas — habilidades que hoje aplico na construção de soluções centradas no usuário.",
@@ -216,7 +216,7 @@ export const resume = [
   {
     id: 4,
     category: "education",
-    icon: <FaGraduationCap />,
+    icon: <FaGraduationCap aria-hidden="true" />,
     year: "2019 - 2024 · Concluído",
     title: "Engenharia da Computação <span> IFPB - Campina Grande</span>",
     desc: "Graduação com base sólida em algoritmos, estruturas de dados, arquitetura de computadores e engenharia de software, com foco em projetar soluções eficientes e resolver problemas complexos.",
@@ -225,7 +225,7 @@ export const resume = [
   {
     id: 5,
     category: "education",
-    icon: <FaGraduationCap />,
+    icon: <FaGraduationCap aria-hidden="true" />,
     year: "2006 - 2018",
     title: "Ensino Médio <span> Fundação Bradesco </span>",
     desc: "Formação geral que fortaleceu pensamento crítico, organização e resolução de problemas — uma base de disciplina e raciocínio lógico que carrego para a tecnologia.",
@@ -306,22 +306,22 @@ export const skills = [
     items: [
       {
         title: "JavaScript",
-        icon: <BiLogoJavascript />,
+        icon: <BiLogoJavascript aria-hidden="true" />,
         percentage: 100,
       },
       {
         title: "TypeScript",
-        icon: <SiTypescript />,
+        icon: <SiTypescript aria-hidden="true" />,
         percentage: 100,
       },
       {
         title: "PHP",
-        icon: <FaPhp />,
+        icon: <FaPhp aria-hidden="true" />,
         percentage: 80,
       },
       {
         title: "Python",
-        icon: <FaPython />,
+        icon: <FaPython aria-hidden="true" />,
         percentage: 50,
       },
     ],
@@ -333,27 +333,27 @@ export const skills = [
     items: [
       {
         title: "React",
-        icon: <FaReact />,
+        icon: <FaReact aria-hidden="true" />,
         percentage: 100,
       },
       {
         title: "React Native",
-        icon: <TbBrandReactNative />,
+        icon: <TbBrandReactNative aria-hidden="true" />,
         percentage: 90,
       },
       {
         title: "Laravel",
-        icon: <FaLaravel />,
+        icon: <FaLaravel aria-hidden="true" />,
         percentage: 90,
       },
       {
         title: "Vue",
-        icon: <SiVuedotjs />,
+        icon: <SiVuedotjs aria-hidden="true" />,
         percentage: 85,
       },
       {
         title: "Expo",
-        icon: <SiExpo />,
+        icon: <SiExpo aria-hidden="true" />,
         percentage: 85,
       },
     ],
@@ -365,22 +365,22 @@ export const skills = [
     items: [
       {
         title: "HTML",
-        icon: <FaHtml5 />,
+        icon: <FaHtml5 aria-hidden="true" />,
         percentage: 100,
       },
       {
         title: "CSS",
-        icon: <FaCss3Alt />,
+        icon: <FaCss3Alt aria-hidden="true" />,
         percentage: 100,
       },
       {
         title: "Tailwind CSS",
-        icon: <SiTailwindcss />,
+        icon: <SiTailwindcss aria-hidden="true" />,
         percentage: 100,
       },
       {
         title: "Sass / SCSS",
-        icon: <SiSass />,
+        icon: <SiSass aria-hidden="true" />,
         percentage: 100,
       },
     ],
@@ -392,17 +392,17 @@ export const skills = [
     items: [
       {
         title: "MySQL",
-        icon: <SiMysql />,
+        icon: <SiMysql aria-hidden="true" />,
         percentage: 90,
       },
       {
         title: "Redis",
-        icon: <SiRedis />,
+        icon: <SiRedis aria-hidden="true" />,
         percentage: 80,
       },
       {
         title: "MongoDB",
-        icon: <BiLogoMongodb />,
+        icon: <BiLogoMongodb aria-hidden="true" />,
         percentage: 50,
       },
     ],
@@ -414,12 +414,12 @@ export const skills = [
     items: [
       {
         title: "Docker",
-        icon: <SiDocker />,
+        icon: <SiDocker aria-hidden="true" />,
         percentage: 75,
       },
       {
         title: "Deploy",
-        icon: <TbCloudUpload />,
+        icon: <TbCloudUpload aria-hidden="true" />,
         percentage: 65,
       },
     ],
@@ -431,12 +431,12 @@ export const skills = [
     items: [
       {
         title: "Google Ads",
-        icon: <SiGoogleads />,
+        icon: <SiGoogleads aria-hidden="true" />,
         percentage: 90,
       },
       {
         title: "Meta Ads",
-        icon: <SiMeta />,
+        icon: <SiMeta aria-hidden="true" />,
         percentage: 80,
       },
     ],
@@ -448,7 +448,7 @@ export const projectGroups = [
     id: "work",
     title: "Trabalho",
     subtitle: "Projetos em que atuei profissionalmente na Atuk.",
-    icon: <FaBriefcase />,
+    icon: <FaBriefcase aria-hidden="true" />,
     items: [
       {
         id: 1,
@@ -486,7 +486,7 @@ export const projectGroups = [
     id: "personal",
     title: "Pessoais",
     subtitle: "Projetos autorais mais robustos.",
-    icon: <FaRocket />,
+    icon: <FaRocket aria-hidden="true" />,
     items: [
       {
         id: 3,
@@ -517,7 +517,7 @@ export const projectGroups = [
     id: "study",
     title: "Estudo",
     subtitle: "Projetos desenvolvidos em cursos e práticas de programação.",
-    icon: <FaGraduationCap />,
+    icon: <FaGraduationCap aria-hidden="true" />,
     items: [
       {
         id: 4,
@@ -586,6 +586,7 @@ export const projectGroups = [
 export const themes = [
   {
     id: 1,
+    name: "Roxo",
     img: Theme1,
     color: "hsl(252, 35%, 51%)",
     darkColor: "hsl(252, 35%, 41%)",
@@ -593,6 +594,7 @@ export const themes = [
 
   {
     id: 2,
+    name: "Vermelho",
     img: Theme2,
     color: "hsl(4, 93%, 54%)",
     darkColor: "hsl(4, 93%, 44%)",
@@ -600,6 +602,7 @@ export const themes = [
 
   {
     id: 3,
+    name: "Violeta",
     img: Theme3,
     color: "hsl(271, 76%, 53%)",
     darkColor: "hsl(271, 76%, 43%)",
@@ -607,6 +610,7 @@ export const themes = [
 
   {
     id: 4,
+    name: "Azul",
     img: Theme4,
     color: "hsl(225, 73%, 57%)",
     darkColor: "hsl(225, 73%, 47%)",
@@ -614,6 +618,7 @@ export const themes = [
 
   {
     id: 5,
+    name: "Dourado",
     img: Theme5,
     color: "hsl(43, 74%, 49%)",
     darkColor: "hsl(43, 74%, 39%)",
@@ -621,6 +626,7 @@ export const themes = [
 
   {
     id: 6,
+    name: "Rosa",
     img: Theme6,
     color: "hsl(339, 81%, 66%)",
     darkColor: "hsl(339, 81%, 56%)",
@@ -628,6 +634,7 @@ export const themes = [
 
   {
     id: 7,
+    name: "Verde-limão",
     img: Theme7,
     color: "hsl(80, 61%, 50%)",
     darkColor: "hsl(80, 61%, 40%)",
@@ -635,6 +642,7 @@ export const themes = [
 
   {
     id: 8,
+    name: "Laranja",
     img: Theme8,
     color: "hsl(19, 96%, 52%)",
     darkColor: "hsl(19, 96%, 42%)",
@@ -642,6 +650,7 @@ export const themes = [
 
   {
     id: 9,
+    name: "Verde",
     img: Theme9,
     color: "hsl(88, 65%, 43%)",
     darkColor: "hsl(88, 65%, 33%)",
@@ -649,6 +658,7 @@ export const themes = [
 
   {
     id: 10,
+    name: "Amarelo",
     img: Theme10,
     color: "hsl(42, 100%, 50%)",
     darkColor: "hsl(42, 100%, 40%)",

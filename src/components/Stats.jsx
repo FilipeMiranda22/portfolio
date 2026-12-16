@@ -21,8 +21,8 @@ const Stats = () => {
             whileHover={{ scale: 1.02 }}
           >
             <div className="stats_header">
-              <h3 className="stats_no">{no}</h3>
-              <h4 className="stats_label">{label}</h4>
+              <p className="stats_no">{no}</p>
+              <p className="stats_label">{label}</p>
             </div>
             <p className="stats_title">{parse(title)}</p>
           </motion.div>

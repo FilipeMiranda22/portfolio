@@ -28,6 +28,20 @@ const CertifiedItem = () => {
     end: 1,
     perView: 1,
   });
+  const [announcedMessage, setAnnouncedMessage] = useState("");
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      const item = certifieds[visible.start - 1];
+      if (item) {
+        setAnnouncedMessage(
+          `Certificado ${pad(visible.start)} de ${pad(certifieds.length)}: ${item.title}`
+        );
+      }
+    }, 200);
+
+    return () => clearTimeout(timeout);
+  }, [visible.start]);
 
   const getMetrics = useCallback(() => {
     const viewport = viewportRef.current;
@@ -167,6 +181,13 @@ const CertifiedItem = () => {
       event.preventDefault();
       prevSlide();
     }
+
+    if (event.key === "Home" || event.key === "End") {
+      const metrics = getMetrics();
+      if (!metrics) return;
+      event.preventDefault();
+      scrollToIndex(event.key === "Home" ? 0 : metrics.maxFirstIndex);
+    }
   };
 
   const handlePointerDown = (event) => {
@@ -305,7 +326,7 @@ const CertifiedItem = () => {
         className="certifieds_viewport"
         role="region"
         aria-roledescription="carrossel"
-        aria-label="Certificados"
+        aria-labelledby="certificates-title"
         tabIndex={0}
         onScroll={handleScroll}
         onKeyDown={handleKeyDown}
@@ -319,7 +340,9 @@ const CertifiedItem = () => {
           <article
             key={id}
             className="certifieds_slide"
-            aria-label={`Certificado ${index + 1} de ${certifieds.length}: ${title}`}
+            aria-roledescription="slide"
+            aria-label={`${index + 1} de ${certifieds.length}: ${title}`}
+            aria-hidden={index + 1 !== visible.start ? "true" : undefined}
           >
             <div className="certifieds_media">
               <motion.img
@@ -330,7 +353,9 @@ const CertifiedItem = () => {
                 whileHover={{ scale: 1.03 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               />
-              <span className="certifieds_number">{pad(index + 1)}</span>
+              <span className="certifieds_number" aria-hidden="true">
+                {pad(index + 1)}
+              </span>
             </div>
             <div className="certifieds_body">
               <span className="certifieds_kicker">Certificado</span>
@@ -357,20 +382,36 @@ const CertifiedItem = () => {
                 type="button"
                 className={`certifieds_progress-step${
                   isActive ? " is-active" : ""
-                }${isPassed ? " is-passed" : ""}`}
+                }${isPassed ? " is-passed" : ""}${
+                  index < 3
+                    ? " tooltip-start"
+                    : index > certifieds.length - 4
+                    ? " tooltip-end"
+                    : ""
+                }`}
                 onClick={() => scrollToIndex(index)}
                 aria-label={`Ir para o certificado ${pad(position)}: ${item.title}`}
                 aria-current={isActive ? "true" : undefined}
               >
-                <span className="certifieds_progress-tooltip">
-                  {pad(position)}
+                <span className="certifieds_progress-tooltip" aria-hidden="true">
+                  <span className="certifieds_progress-tooltip-index">
+                    {pad(position)}
+                  </span>
+                  <span className="certifieds_progress-tooltip-title">
+                    {item.title}
+                  </span>
                 </span>
               </button>
             );
           })}
         </div>
 
-        <span className="certifieds_counter">{counterLabel}</span>
+        <span className="certifieds_counter" aria-hidden="true">
+          {counterLabel}
+        </span>
+        <p className="sr-only" aria-live="polite" aria-atomic="true">
+          {announcedMessage}
+        </p>
 
         <div className="certifieds_buttons">
           <button
@@ -379,7 +420,7 @@ const CertifiedItem = () => {
             onClick={prevSlide}
             aria-label="Certificado anterior"
           >
-            <BiLeftArrowAlt />
+            <BiLeftArrowAlt aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -387,7 +428,7 @@ const CertifiedItem = () => {
             onClick={nextSlide}
             aria-label="Próximo certificado"
           >
-            <BiRightArrowAlt />
+            <BiRightArrowAlt aria-hidden="true" />
           </button>
         </div>
       </div>

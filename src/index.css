@@ -193,7 +193,8 @@
   }
 
   .theme_img {
-    width: 25px;
+    width: 100%;
+    max-width: 25px;
   }
 
   .style_switcher-toggler,

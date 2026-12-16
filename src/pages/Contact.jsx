@@ -17,6 +17,13 @@ const feedbackMessages = {
     "Não foi possível enviar o e-mail agora. Tente novamente ou fale pelo WhatsApp.",
 };
 
+const fieldIds = {
+  name: "contact-name",
+  email: "contact-email",
+  subject: "contact-subject",
+  message: "contact-message",
+};
+
 const Contact = () => {
   const [isDisabled, setIsDisabled] = useState(false);
   const [name, setName] = useState("");
@@ -25,6 +32,7 @@ const Contact = () => {
   const [message, setMessage] = useState("");
   const [showMessage, setShowMessage] = useState(false);
   const [typeMessage, setTypeMessage] = useState("");
+  const [invalidFields, setInvalidFields] = useState([]);
   const feedbackTimer = useRef(null);
 
   const clearFeedbackTimer = () => {
@@ -34,13 +42,21 @@ const Contact = () => {
     }
   };
 
-  const showFeedback = (type, duration) => {
+  const showFeedback = (type, duration = null) => {
     clearFeedbackTimer();
     setTypeMessage(type);
     setShowMessage(true);
-    feedbackTimer.current = setTimeout(() => {
-      setShowMessage(false);
-    }, duration);
+    if (duration) {
+      feedbackTimer.current = setTimeout(() => {
+        setShowMessage(false);
+      }, duration);
+    }
+  };
+
+  const clearInvalidField = (field) => {
+    setInvalidFields((prev) =>
+      prev.includes(field) ? prev.filter((item) => item !== field) : prev
+    );
   };
 
   useEffect(() => {
@@ -52,21 +68,32 @@ const Contact = () => {
 
     if (isDisabled) return;
 
-    const trimmedName = name.trim();
-    const trimmedEmail = email.trim();
-    const trimmedSubject = subject.trim();
-    const trimmedMessage = message.trim();
+    const values = {
+      name: name.trim(),
+      email: email.trim(),
+      subject: subject.trim(),
+      message: message.trim(),
+    };
 
-    if (!trimmedName || !trimmedEmail || !trimmedSubject || !trimmedMessage) {
-      showFeedback("error-empty", 4000);
+    const emptyFields = Object.entries(values)
+      .filter(([, value]) => !value)
+      .map(([field]) => field);
+
+    if (emptyFields.length > 0) {
+      setInvalidFields(emptyFields);
+      showFeedback("error-empty");
+      document.getElementById(fieldIds[emptyFields[0]])?.focus();
       return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      showFeedback("error-email", 4000);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
+      setInvalidFields(["email"]);
+      showFeedback("error-email");
+      document.getElementById(fieldIds.email)?.focus();
       return;
     }
 
+    setInvalidFields([]);
     setIsDisabled(true);
     clearFeedbackTimer();
     setShowMessage(false);
@@ -76,10 +103,10 @@ const Contact = () => {
         serviceId,
         templateId,
         {
-          from_name: trimmedName,
-          email: trimmedEmail,
-          subject: trimmedSubject,
-          message: trimmedMessage,
+          from_name: values.name,
+          email: values.email,
+          subject: values.subject,
+          message: values.message,
         },
         { publicKey }
       );
@@ -91,7 +118,7 @@ const Contact = () => {
       showFeedback("success", 5000);
     } catch (error) {
       console.error("Erro ao enviar o email:", error);
-      showFeedback("error", 7000);
+      showFeedback("error");
     } finally {
       setIsDisabled(false);
     }
@@ -99,6 +126,13 @@ const Contact = () => {
 
   const feedbackClass =
     typeMessage === "success" ? "success" : typeMessage ? "error" : "";
+
+  const invalidProps = (field) => ({
+    "aria-invalid": invalidFields.includes(field) || undefined,
+    "aria-describedby": invalidFields.includes(field)
+      ? "contact-feedback"
+      : undefined,
+  });
 
   return (
     <section id="contact" className="contact section">
@@ -116,42 +150,35 @@ const Contact = () => {
           </p>
           <div className="contact_info">
             <div className="info_item">
-              <a
-                href="https://api.whatsapp.com/send/?phone=5583988729338&text&type=phone_number&app_absent=0"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Falar pelo WhatsApp"
-              >
-                <FaWhatsapp className="info_icon" />
-              </a>
+              <span className="info_icon" aria-hidden="true">
+                <FaWhatsapp />
+              </span>
               <div>
                 <span className="info_title">WhatsApp</span>
-                <h4 className="info_desc">
+                <p className="info_desc">
                   <a
                     href="https://api.whatsapp.com/send/?phone=5583988729338&text&type=phone_number&app_absent=0"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                   >
                     (83) 98872-9338
+                    <span className="sr-only"> (abre em nova aba)</span>
                   </a>
-                </h4>
+                </p>
               </div>
             </div>
 
             <div className="info_item">
-              <a
-                href="mailto:filipe.miranda.dev@gmail.com"
-                aria-label="Enviar e-mail para Filipe"
-              >
-                <FaEnvelope className="info_icon" />
-              </a>
+              <span className="info_icon" aria-hidden="true">
+                <FaEnvelope />
+              </span>
               <div>
                 <span className="info_title">E-mail</span>
-                <h4 className="info_desc">
+                <p className="info_desc">
                   <a href="mailto:filipe.miranda.dev@gmail.com">
                     filipe.miranda.dev@gmail.com
                   </a>
-                </h4>
+                </p>
               </div>
             </div>
           </div>
@@ -160,20 +187,20 @@ const Contact = () => {
             <a
               href="https://www.linkedin.com/in/filipemiranda22/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="contact_social-link"
-              aria-label="LinkedIn"
+              aria-label="LinkedIn (abre em nova aba)"
             >
-              <FaLinkedinIn />
+              <FaLinkedinIn aria-hidden="true" />
             </a>
             <a
               href="https://github.com/FilipeMiranda22"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="contact_social-link"
-              aria-label="GitHub"
+              aria-label="GitHub (abre em nova aba)"
             >
-              <FaGithub />
+              <FaGithub aria-hidden="true" />
             </a>
           </div>
         </Reveal>
@@ -187,54 +214,78 @@ const Contact = () => {
         >
           <div className="form_input-group">
             <div className="form_input-div">
+              <label className="form_label" htmlFor="contact-name">
+                Nome
+              </label>
               <input
+                id="contact-name"
                 type="text"
-                placeholder="Seu Nome"
                 className="form_control"
                 name="from_name"
                 autoComplete="name"
-                aria-label="Seu nome"
                 required
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  clearInvalidField("name");
+                }}
+                {...invalidProps("name")}
               />
             </div>
             <div className="form_input-div">
+              <label className="form_label" htmlFor="contact-email">
+                E-mail
+              </label>
               <input
+                id="contact-email"
                 type="email"
-                placeholder="Seu E-mail"
                 className="form_control"
                 name="email"
                 autoComplete="email"
-                aria-label="Seu e-mail"
                 required
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  clearInvalidField("email");
+                }}
+                {...invalidProps("email")}
               />
             </div>
             <div className="form_input-div">
+              <label className="form_label" htmlFor="contact-subject">
+                Assunto
+              </label>
               <input
+                id="contact-subject"
                 type="text"
-                placeholder="Seu Assunto"
                 className="form_control"
                 name="subject"
-                aria-label="Assunto"
                 required
                 value={subject}
-                onChange={(e) => setSubject(e.target.value)}
+                onChange={(e) => {
+                  setSubject(e.target.value);
+                  clearInvalidField("subject");
+                }}
+                {...invalidProps("subject")}
               />
             </div>
           </div>
 
           <div className="form_input-div">
+            <label className="form_label" htmlFor="contact-message">
+              Mensagem
+            </label>
             <textarea
+              id="contact-message"
               className="form_control textarea"
-              placeholder="Sua Mensagem"
               name="message"
-              aria-label="Mensagem"
               required
               value={message}
-              onChange={(e) => setMessage(e.target.value)}
+              onChange={(e) => {
+                setMessage(e.target.value);
+                clearInvalidField("message");
+              }}
+              {...invalidProps("message")}
             ></textarea>
 
             <div className="button-group">
@@ -242,23 +293,33 @@ const Contact = () => {
                 type="submit"
                 className={`button ${isDisabled ? "disabled" : ""}`}
                 disabled={isDisabled}
+                aria-busy={isDisabled}
               >
                 {isDisabled ? "Enviando..." : "Enviar"}
-                <span className="button_icon contact_button-icon">
+                <span className="button_icon contact_button-icon" aria-hidden="true">
                   <FiSend />
                 </span>
               </button>
 
               {showMessage && typeMessage && (
                 <div
-                  role="status"
-                  aria-live="polite"
+                  aria-hidden="true"
                   className={`email_message ${feedbackClass} show`}
                 >
                   {feedbackMessages[typeMessage]}
                 </div>
               )}
             </div>
+
+            <p
+              id="contact-feedback"
+              className="sr-only"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              {showMessage ? feedbackMessages[typeMessage] : ""}
+            </p>
           </div>
         </Reveal>
       </div>

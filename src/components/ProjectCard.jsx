@@ -75,8 +75,8 @@ const ProjectCard = ({
               className="project_link project_link--site"
               href={site}
               target="_blank"
-              rel="noreferrer"
-              aria-label={`Acessar o site do projeto ${title}`}
+              rel="noopener noreferrer"
+              aria-label={`Acessar o site do projeto ${title} (abre em nova aba)`}
             >
               <span className="project_link-label">
                 {siteLabel || "Ver site"}
@@ -90,8 +90,8 @@ const ProjectCard = ({
               className="project_link project_link--github"
               href={github}
               target="_blank"
-              rel="noreferrer"
-              aria-label={`Ver o código do projeto ${title} no GitHub`}
+              rel="noopener noreferrer"
+              aria-label={`Ver o código do projeto ${title} no GitHub (abre em nova aba)`}
             >
               <FaGithub aria-hidden="true" />
             </a>

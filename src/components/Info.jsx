@@ -12,10 +12,11 @@ const Info = () => {
                 <a
                   href={link}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="info_link"
                 >
                   {description}
+                  <span className="sr-only"> (abre em nova aba)</span>
                 </a>
               ) : (
                 description

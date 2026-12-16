@@ -11,7 +11,8 @@ const prefersReducedMotion = () =>
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 const ProjectRow = ({ group, delay = 0 }) => {
-  const { title, subtitle, icon, items } = group;
+  const { id, title, subtitle, icon, items } = group;
+  const titleId = `projects-${id}-title`;
   const viewportRef = useRef(null);
   const rafRef = useRef(null);
   const suppressClickRef = useRef(false);
@@ -148,6 +149,13 @@ const ProjectRow = ({ group, delay = 0 }) => {
       event.preventDefault();
       moveBy(-1);
     }
+
+    if (event.key === "Home" || event.key === "End") {
+      const metrics = getMetrics();
+      if (!metrics) return;
+      event.preventDefault();
+      scrollToIndex(event.key === "Home" ? 0 : metrics.maxIndex);
+    }
   };
 
   const handleClickCapture = (event) => {
@@ -160,6 +168,12 @@ const ProjectRow = ({ group, delay = 0 }) => {
   const handlePointerDown = (event) => {
     if (!event.isPrimary) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (
+      event.target instanceof Element &&
+      event.target.closest("a, button, input, textarea, select")
+    ) {
+      return;
+    }
 
     const viewport = viewportRef.current;
     if (!viewport) return;
@@ -288,8 +302,15 @@ const ProjectRow = ({ group, delay = 0 }) => {
           </span>
           <div className="projects_group-text">
             <div className="projects_group-title-row">
-              <h3 className="projects_group-title">{title}</h3>
-              <span className="projects_group-count">
+              <h3 className="projects_group-title" id={titleId}>
+                {title}
+              </h3>
+              <span className="sr-only">
+                {items.length === 1
+                  ? "1 projeto"
+                  : `${items.length} projetos`}
+              </span>
+              <span className="projects_group-count" aria-hidden="true">
                 {String(items.length).padStart(2, "0")}
               </span>
             </div>
@@ -328,7 +349,7 @@ const ProjectRow = ({ group, delay = 0 }) => {
         }${nav.canNext ? " has-next" : ""}`}
         role="region"
         aria-roledescription="lista horizontal"
-        aria-label={`Projetos de ${title}`}
+        aria-labelledby={titleId}
         tabIndex={0}
         onScroll={handleScroll}
         onKeyDown={handleKeyDown}

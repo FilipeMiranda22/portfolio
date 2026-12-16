@@ -42,7 +42,7 @@
     left: 0;
     top: 0;
     background-color: var(--first-color);
-    color: var(--text-white);
+    color: var(--text-on-primary);
     width: 40px;
     height: 40px;
     border-radius: 50%;
@@ -115,10 +115,10 @@
 .resume_file:focus-visible {
     background-color: var(--first-color);
     border-color: var(--first-color);
-    color: var(--text-white);
+    color: var(--text-on-primary);
 }
 
 .resume_file:focus-visible {
-    outline: 2px solid var(--first-color);
+    outline: 3px solid var(--first-color-contrast);
     outline-offset: 3px;
 }

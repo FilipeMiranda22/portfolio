@@ -17,7 +17,7 @@ const Home = () => {
       <div className="home_container container grid">
         <motion.img
           src={Profile}
-          alt=""
+          alt="Foto de Filipe Miranda"
           className="home_img"
           initial={{ opacity: 0, x: -32 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -56,7 +56,7 @@ const Home = () => {
 
             <a href="#about" className="button">
               Mais sobre mim{" "}
-              <span className="button_icon">
+              <span className="button_icon" aria-hidden="true">
                 <FaArrowRight />
               </span>
             </a>

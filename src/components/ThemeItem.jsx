@@ -1,9 +1,18 @@
 /* eslint-disable react/prop-types */
 
-const ThemeItem = ( {color, darkColor, img, changeColor}) => {
+const ThemeItem = ({ name, color, darkColor, img, changeColor, selected }) => {
   return (
-    <img src={img} alt="" className="theme_img" onClick={() => {changeColor(color, darkColor)}}/>
-  )
-}
+    <button
+      type="button"
+      className="theme_btn"
+      onClick={() => changeColor(color, darkColor)}
+      aria-label={`Selecionar tema ${name}`}
+      aria-pressed={selected}
+      title={name}
+    >
+      <img src={img} alt="" className="theme_img" />
+    </button>
+  );
+};
 
-export default ThemeItem
+export default ThemeItem;

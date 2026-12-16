@@ -33,17 +33,50 @@ function App() {
     return () => cancelAnimationFrame(frame)
   }, [])
 
+  useEffect(() => {
+    const handleAnchorClick = (event) => {
+      const anchor = event.target instanceof Element
+        ? event.target.closest('a[href^="#"]')
+        : null
+      if (!anchor) return
+
+      const hash = anchor.getAttribute('href')
+      if (!hash || hash === '#') return
+
+      const target = document.getElementById(hash.slice(1))
+      if (!target) return
+
+      const focusTarget = target.matches('main')
+        ? target
+        : target.querySelector('h1, h2, h3') || target
+
+      if (!focusTarget.hasAttribute('tabindex')) {
+        focusTarget.setAttribute('tabindex', '-1')
+      }
+
+      window.setTimeout(() => {
+        focusTarget.focus({ preventScroll: true })
+      }, 50)
+    }
+
+    document.addEventListener('click', handleAnchorClick)
+    return () => document.removeEventListener('click', handleAnchorClick)
+  }, [])
+
   return (
     <MotionConfig reducedMotion="user">
       <div className='App'>
+          <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
           <Navbar/>
           <Themes/>
-          <Home/>
-          <About/>
-          <Experience/>
-          <Projects/>
-          <Certificates/>
-          <Contact/>
+          <main id="conteudo" tabIndex={-1}>
+            <Home/>
+            <About/>
+            <Experience/>
+            <Projects/>
+            <Certificates/>
+            <Contact/>
+          </main>
       </div>
     </MotionConfig>
   )

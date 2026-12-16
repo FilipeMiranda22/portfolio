@@ -28,6 +28,27 @@
     row-gap: 8px;
 }
 
+.theme_btn {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+    min-width: 24px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.theme_btn:hover {
+    border-color: var(--first-color);
+}
+
+.theme_btn[aria-pressed="true"] {
+    border-color: var(--first-color-contrast);
+}
+
 .style_switcher-title,
 .style_switcher-toggler,
 .theme_toggler,
@@ -44,7 +65,8 @@
 }
 
 .theme_img {
-    width: 30px;
+    width: 100%;
+    max-width: 30px;
     cursor: pointer;
 }
 
@@ -82,4 +104,6 @@
     position: absolute;
     top: 2%;
     right: 15px;
+    padding: 0 4px;
+    color: var(--text-color);
 }

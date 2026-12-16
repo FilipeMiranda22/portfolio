@@ -83,8 +83,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--border-color);
   border-radius: 50%;
   background-color: var(--container-color);
@@ -102,11 +102,11 @@
 .projects_group-button:focus-visible:not(:disabled) {
   background-color: var(--first-color);
   border-color: var(--first-color);
-  color: var(--text-white);
+  color: var(--text-on-primary);
 }
 
 .projects_group-button:focus-visible {
-  outline: 2px solid var(--first-color);
+  outline: 3px solid var(--first-color-contrast);
   outline-offset: 3px;
 }
 
@@ -185,7 +185,7 @@
 }
 
 .projects_viewport:focus-visible {
-  outline: 2px solid var(--first-color);
+  outline: 3px solid var(--first-color-contrast);
   outline-offset: 4px;
   border-radius: 18px;
 }
@@ -379,14 +379,14 @@
   padding: 0 16px;
   background-color: var(--first-color);
   border: 1px solid var(--first-color);
-  color: var(--text-white);
+  color: var(--text-on-primary);
 }
 
 .project_link--site:hover,
 .project_link--site:focus-visible {
   background-color: var(--first-color-dark);
   border-color: var(--first-color-dark);
-  color: var(--text-white);
+  color: var(--text-on-primary);
 }
 
 .project_link-label {
@@ -412,7 +412,7 @@
 }
 
 .project_link:focus-visible {
-  outline: 2px solid var(--first-color);
+  outline: 3px solid var(--first-color-contrast);
   outline-offset: 3px;
 }
 
@@ -468,8 +468,8 @@
   }
 
   .projects_group-button {
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
   }
 
   .projects_viewport {
