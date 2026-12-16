@@ -1,27 +1,41 @@
 .home {
-  grid-template-columns: 2fr 4fr;
+  position: relative;
+  display: flex;
   align-items: center;
-  padding: 45px;
-  height: 100vh;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: var(--section-padding);
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.home_container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
   justify-items: center;
 }
 
+.home_content {
+  width: 100%;
+}
+
 .home_img {
-  height: 75vh;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  max-height: 75vh;
   object-fit: cover;
   border-radius: 30px;
   box-shadow: 0 0 8px hsla(0, 0%, 0%, 0.3);
-  transition: 0.3s;
   z-index: 1;
 }
 
-.home_img:hover {
-  transform: scale(1.02);
-}
-
 .home_data {
-  max-width: 70%;
-  margin-inline: 1.5rem;
+  margin-inline: 1.5rem 0;
   padding-top: 20px;
 }
 
@@ -32,8 +46,13 @@
   padding-left: 70px;
 }
 
-.home_title span {
+.home_title-name {
   color: var(--first-color);
+}
+
+.home_title-role {
+  display: block;
+  color: var(--title-color);
 }
 
 .home_title::before {
@@ -55,9 +74,20 @@
 
 .color_block {
   position: absolute;
-  height: 150%;
-  width: 100%;
-  background-color: var(--first-color);
-  top: -50%;
-  left: -83%;
+  top: -4%;
+  left: -1px;
+  right: auto;
+  width: calc(50% - clamp(160px, 18vw, 285px) + 1px);
+  height: 108%;
+  background:
+    radial-gradient(circle at 20% 15%, hsla(0, 0%, 100%, 0.12) 0 34px, transparent 35px),
+    radial-gradient(circle at 72% 28%, hsla(0, 0%, 100%, 0.08) 0 15px, transparent 16px),
+    radial-gradient(circle at 32% 48%, hsla(0, 0%, 100%, 0.06) 0 58px, transparent 59px),
+    radial-gradient(circle at 70% 67%, hsla(0, 0%, 100%, 0.1) 0 24px, transparent 25px),
+    radial-gradient(circle at 28% 84%, hsla(0, 0%, 100%, 0.09) 0 17px, transparent 18px),
+    linear-gradient(155deg, var(--first-color) 0%, var(--first-color-dark) 100%);
+  border-radius: 0 100% 100% 0 / 0 50% 50% 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
 }

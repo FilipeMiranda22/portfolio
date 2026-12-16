@@ -80,7 +80,7 @@
     transform: rotate(-45deg) translate(1px, 1px);
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 1360px) {
     .nav_menu {
         all: unset;
     }

@@ -1,27 +1,38 @@
+import { FaDownload } from "react-icons/fa";
 import Info from "../components/Info";
 import Stats from "../components/Stats";
 import Skills from "../components/Skills";
-import { FaDownload } from "react-icons/fa";
+import Reveal from "../components/Reveal";
 import "./About.css";
-import { resume } from "../data";
-import ResumeItem from "../components/ResumeItem";
-import CertifiedItem from "../components/CertifiedItem";
 
 const About = () => {
   return (
     <section id="about" className="section container">
       <div className="about">
-        <h2 className="section_title">
+        <Reveal as="h2" className="section_title">
           Sobre <span>Mim</span>
-        </h2>
+        </Reveal>
 
         <div className="about_container grid">
-          <div className="about_info">
+          <Reveal className="about_info" amount={0.15}>
             <h3 className="section_subtitle">Informações Pessoais</h3>
 
             <ul className="info_list grid">
               <Info />
             </ul>
+
+            <p className="about_bio">
+              Desenvolvedor Full-Stack focado em aplicações web e mobile, do
+              back-end à interface.
+            </p>
+
+            <div className="about_tags">
+              <span>Front-end</span>
+              <span>Mobile</span>
+              <span>Back-end</span>
+              <span>APIs & Integrações</span>
+              <span>Infra & Deploy</span>
+            </div>
 
             <a
               href="https://drive.google.com/file/d/1i_0iIIsIDuhDZH5vPQybBLF4uN0SQ8Ix/view?usp=sharing"
@@ -34,7 +45,7 @@ const About = () => {
                 <FaDownload />
               </span>
             </a>
-          </div>
+          </Reveal>
 
           <div className="stats grid">
             <Stats />
@@ -45,41 +56,10 @@ const About = () => {
       <div className="separator"></div>
 
       <section className="skills">
-        <h3 className="section_subtitle subtitle_center">Minhas Habilidades</h3>
-        <div className="skills_container grid">
-          <Skills />
-        </div>
-      </section>
-
-      <div className="separator"></div>
-
-      <section className="resume">
-        <h3 className="section_subtitle subtitle_center">
-          Experiência e Formação
-        </h3>
-        <div className="resume_container grid">
-          <div className="resume_data">
-            {resume.map((val) => {
-              if (val.category === "experience") {
-                return <ResumeItem key={val.id} {...val} />;
-              }
-            })}
-          </div>
-          <div className="resume_data">
-            {resume.map((val) => {
-              if (val.category === "education") {
-                return <ResumeItem key={val.id} {...val} />;
-              }
-            })}
-          </div>
-        </div>
-      </section>
-
-      <div className="separator"></div>
-
-      <section className="certifieds">
-        <h3 className="section_subtitle subtitle_center">Certificados</h3>
-        <CertifiedItem />
+        <Reveal as="h3" className="section_subtitle subtitle_center">
+          Habilidades e Tecnologias
+        </Reveal>
+        <Skills />
       </section>
     </section>
   );

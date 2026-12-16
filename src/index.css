@@ -1,29 +1,12 @@
 @media screen and (max-width: 1400px) {
-  .container {
-    max-width: calc(100% - 180px);
-  }
-
   .dark-theme .dot {
     opacity: 0.4;
   }
-
-  /* .container_slider_portfolio {
-    width: 80%;
-    min-height: 440px;
-  }
-
-  .portfolio_img {
-    height: 200px;
-  } */
 }
 
 @media screen and (max-width: 1200px) {
   .grid {
     gap: 20px;
-  }
-
-  .home_data {
-    padding-right: 40px;
   }
 
   .home_title {
@@ -32,18 +15,6 @@
 
   .home_description {
     font-size: var(--smal-font-size);
-  }
-
-  .stats_title {
-    padding-left: 35px;
-  }
-
-  .stats_title::before {
-    width: 22px;
-  }
-
-  .skills_container {
-    row-gap: 32px;
   }
 
   .progress_circle {
@@ -66,14 +37,6 @@
     padding-left: 55px;
   }
 
-  .portfolio_modal-content {
-    max-width: 600px;
-  }
-
-  .modal_close {
-    width: 40px;
-    height: 40px;
-  }
 
   .form_input-group {
     grid-template-columns: repeat(2, 1fr);
@@ -90,29 +53,21 @@
 }
 
 @media screen and (max-width: 1024px) {
-  .container_slider_portfolio {
-    width: 100%;
-  }
-
-  .container {
-    max-width: 720px;
-  }
-
-  .home {
-    padding: 20px;
-    grid-template-columns: 5fr 7fr;
+  .home_container {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .home_data {
+    margin-inline: 1rem 0;
     padding-right: 0;
   }
 
-  .section {
-    padding-block: 30px;
+  .home_title {
+    padding-left: 50px;
   }
 
-  .section_title {
-    margin-bottom: 40px;
+  .home_title::before {
+    width: 30px;
   }
 
   .about_container,
@@ -129,10 +84,6 @@
     margin-bottom: 45px;
   }
 
-  .skills_container {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
   .resume_container {
     row-gap: 45px;
   }
@@ -145,9 +96,6 @@
     margin: 65px auto 50px;
   }
 
-  .portfolio_container {
-    grid-template-columns: repeat(2, 1fr);
-  }
 
   .contact_container {
     row-gap: 48px;
@@ -155,14 +103,16 @@
 }
 
 @media screen and (max-width: 768px) {
-  .home {
+  .home_container {
     grid-template-columns: 1fr;
     justify-items: center;
     row-gap: 10px;
   }
 
   .home_data {
+    width: 100%;
     max-width: none;
+    margin-inline: 0;
   }
 
   .color_block {
@@ -170,8 +120,10 @@
   }
 
   .home_img {
-    width: 270px;
-    height: 270px;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    aspect-ratio: 1;
     border-radius: 50%;
     margin-top: auto;
   }
@@ -192,40 +144,21 @@
     all: unset;
   }
 
-  .home_title span {
-    display: block;
-  }
-
-  .container {
-    max-width: 540px;
-  }
-
-  #portfolio {
-    padding-inline: 0.5rem;
-  }
-
-  .container_slider_portfolio {
-    padding-inline: 3rem;
-  }
-
-  .portfolio_modal-content {
-    padding: 25px 20px;
-  }
-
-  .portfolio_img {
-    min-height: 180px;
-  }
-
-  .modal_close {
-    top: -9%;
-    right: 0;
-  }
 }
 
 @media screen and (max-width: 576px) {
-  /* .container_slider_portfolio {
-    width: 95%;
-  } */
+  .container {
+    padding-inline: 1.25rem;
+  }
+
+  .separator {
+    margin: 42px auto 36px;
+  }
+
+  .subtitle_center {
+    margin-bottom: 34px;
+  }
+
   .nav_toggle {
     top: 20px;
     right: 15px;
@@ -240,30 +173,20 @@
     font-size: var(--h3-font-size);
   }
 
-  .skills_container {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .container_slider {
-    max-width: 450px;
-    height: 350px;
-  }
-
-  .slide {
-    height: 73%;
-  }
-
-  .portfolio_container {
+  .stats {
     grid-template-columns: 1fr;
   }
 
-  .modal_list {
-    grid-template-columns: 1fr;
+  .button-group {
+    justify-content: center;
+    gap: 14px;
   }
 
-  .modal_img {
-    height: 300px;
+  .email_message {
+    max-width: 100%;
+    border-radius: 24px;
   }
+
 
   .form_input-group {
     grid-template-columns: 1fr;
@@ -293,14 +216,9 @@
 }
 
 @media screen and (max-width: 450px) {
-  .home_img {
-    width: 200px;
-    height: 200px;
-  }
-
   .home_content {
     margin-block: auto;
-    text-align: left;
+    text-align: center;
   }
 
   .home_title {
@@ -317,38 +235,9 @@
   }
 
   .stats_box {
-    padding: 15px 15px 25px 20px;
+    padding: 18px 20px;
   }
 
-  .modal_img {
-    height: 230px;
-  }
-
-  #portfolio {
-    padding-inline: 0;
-  }
 }
 
-@media screen and (max-width: 367px) {
-  .home_title span {
-    display: inline;
-  }
 
-  .stats {
-    grid-template-columns: 1fr;
-  }
-
-  .modal_list {
-    word-break: break-all;
-  }
-
-  .modal_img {
-    height: 210px;
-  }
-}
-
-@media screen and (max-height: 900px) and (max-width: 720px) {
-  .section.container {
-    padding-top: 150px;
-  }
-}

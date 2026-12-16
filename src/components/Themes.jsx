@@ -5,15 +5,29 @@ import { BsSun, BsMoon } from 'react-icons/bs'
 import "./Themes.css"
 import { useEffect, useState } from 'react'
 
+const getVividColor = (hslColor) => {
+    const match = hslColor.match(
+        /hsl\(\s*([\d.]+)\s*,\s*([\d.]+)%\s*,\s*([\d.]+)%\s*\)/i
+    );
+
+    if (!match) return hslColor;
+
+    const [, hue, saturation, lightness] = match.map(Number);
+    const vividSaturation = Math.min(100, saturation + 14);
+    const vividLightness = Math.min(70, lightness + 5);
+
+    return `hsl(${hue}, ${vividSaturation}%, ${vividLightness}%)`;
+}
+
 const getStorageColor = () => {
-    let color = 'hsl(252, 35%, 51%)';
-    let darkColor = 'hsl(252, 35%, 41%)';
-    if(localStorage.getItem('color') || localStorage.getItem('darkColor')) {
-        color = localStorage.getItem('color');
-        darkColor = localStorage.getItem('darkColor');
+    const color = localStorage.getItem('color');
+    const darkColor = localStorage.getItem('darkColor');
+
+    if (color && darkColor) {
+        return [color, darkColor];
     }
 
-    return [color,darkColor];
+    return ['hsl(225, 73%, 57%)', 'hsl(225, 73%, 47%)'];
 }
 
 const getStorageTheme = () => {
@@ -47,6 +61,10 @@ const Themes = () => {
     useEffect(() => {
         document.documentElement.style.setProperty('--first-color', color)        
         document.documentElement.style.setProperty('--first-color-dark', darkColor)
+        document.documentElement.style.setProperty(
+            '--first-color-vivid',
+            getVividColor(color)
+        )
         localStorage.setItem('color', color)
         localStorage.setItem('darkColor', darkColor)
     }, [color, darkColor])

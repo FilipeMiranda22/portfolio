@@ -1,56 +1,71 @@
 import {
   FaHome,
   FaUser,
-  FaFolderOpen,
   FaEnvelopeOpen,
   FaBriefcase,
-  FaGraduationCap,
+  FaCertificate,
   FaCode,
-  FaGithub,
+  FaGraduationCap,
   FaHtml5,
   FaCss3Alt,
   FaReact,
   FaLaravel,
   FaPhp,
   FaPython,
+  FaRocket,
 } from "react-icons/fa";
-import { FiFileText, FiExternalLink } from "react-icons/fi";
 import { BiLogoJavascript, BiLogoMongodb } from "react-icons/bi";
+import {
+  SiDocker,
+  SiExpo,
+  SiGoogleads,
+  SiMeta,
+  SiMysql,
+  SiRedis,
+  SiSass,
+  SiTailwindcss,
+  SiTypescript,
+  SiVuedotjs,
+} from "react-icons/si";
+import { TbBrandReactNative, TbCloudUpload } from "react-icons/tb";
 
-import Work1 from "./assets/MoviesLib.png";
-import Work2 from "./assets/ProjetoCosts.png";
-import Work3 from "./assets/AppsDiversos.png";
-import Work4 from "./assets/SecretWord.png";
-import Work5 from "./assets/MiniBlog.png";
-import Work6 from "./assets/ReactGram.png";
+import Work1 from "./assets/MoviesLib.webp";
+import Work2 from "./assets/ProjetoCosts.webp";
+import Work3 from "./assets/AppsDiversos.webp";
+import Work4 from "./assets/SecretWord.webp";
+import Work5 from "./assets/MiniBlog.webp";
+import Work6 from "./assets/ReactGram.webp";
+import EntoeImg from "./assets/Entoe.webp";
+import ConsultaNacionalImg from "./assets/ConsultaNacional.webp";
+import IntimaLogo from "./assets/IntimaAI.webp";
 
-import C1 from "./assets/C1.jpg";
-import C2 from "./assets/C2.jpg";
-import C3 from "./assets/C3.jpg";
-import C4 from "./assets/C4.jpg";
-import C5 from "./assets/C5.jpg";
-import C6 from "./assets/C6.jpg";
-import C7 from "./assets/C7.jpg";
-import C8 from "./assets/C8.jpg";
-import C9 from "./assets/C9.jpg";
-import C10 from "./assets/C10.jpg";
-import C11 from "./assets/C11.jpg";
+import C1 from "./assets/C1.webp";
+import C2 from "./assets/C2.webp";
+import C3 from "./assets/C3.webp";
+import C4 from "./assets/C4.webp";
+import C5 from "./assets/C5.webp";
+import C6 from "./assets/C6.webp";
+import C7 from "./assets/C7.webp";
+import C8 from "./assets/C8.webp";
+import C9 from "./assets/C9.webp";
+import C10 from "./assets/C10.webp";
+import C11 from "./assets/C11.webp";
 
-import Theme1 from "./assets/purple.png";
-import Theme2 from "./assets/red.png";
-import Theme3 from "./assets/blueviolet.png";
-import Theme4 from "./assets/blue.png";
-import Theme5 from "./assets/goldenrod.png";
-import Theme6 from "./assets/magenta.png";
-import Theme7 from "./assets/yellowgreen.png";
-import Theme8 from "./assets/orange.png";
-import Theme9 from "./assets/green.png";
-import Theme10 from "./assets/yellow.png";
+import Theme1 from "./assets/purple.webp";
+import Theme2 from "./assets/red.webp";
+import Theme3 from "./assets/blueviolet.webp";
+import Theme4 from "./assets/blue.webp";
+import Theme5 from "./assets/goldenrod.webp";
+import Theme6 from "./assets/magenta.webp";
+import Theme7 from "./assets/yellowgreen.webp";
+import Theme8 from "./assets/orange.webp";
+import Theme9 from "./assets/green.webp";
+import Theme10 from "./assets/yellow.webp";
 
 export const links = [
   {
     id: 1,
-    name: "Home",
+    name: "Início",
     icon: <FaHome className="nav_icon" />,
     path: "#home",
   },
@@ -64,18 +79,46 @@ export const links = [
 
   {
     id: 3,
-    name: "Portifólio",
-    icon: <FaFolderOpen className="nav_icon" />,
-    path: "#portfolio",
+    name: "Experiência",
+    icon: <FaBriefcase className="nav_icon" />,
+    path: "#experience",
   },
 
   {
     id: 4,
+    name: "Projetos",
+    icon: <FaCode className="nav_icon" />,
+    path: "#projects",
+  },
+
+  {
+    id: 5,
+    name: "Certificados",
+    icon: <FaCertificate className="nav_icon" />,
+    path: "#certificates",
+  },
+
+  {
+    id: 6,
     name: "Contato",
     icon: <FaEnvelopeOpen className="nav_icon" />,
     path: "#contact",
   },
 ];
+
+const getAge = (year, month, day) => {
+  const today = new Date();
+  let age = today.getFullYear() - year;
+  const hasHadBirthday =
+    today.getMonth() > month ||
+    (today.getMonth() === month && today.getDate() >= day);
+
+  if (!hasHadBirthday) {
+    age--;
+  }
+
+  return age;
+};
 
 export const personalInfo = [
   {
@@ -93,7 +136,7 @@ export const personalInfo = [
   {
     id: 3,
     title: "Idade: ",
-    description: "23 anos",
+    description: `${getAge(2000, 11, 22)} anos`,
   },
 
   {
@@ -112,6 +155,7 @@ export const personalInfo = [
     id: 6,
     title: "Celular: ",
     description: "(83) 98872-9338",
+    link: "https://api.whatsapp.com/send/?phone=5583988729338&text&type=phone_number&app_absent=0",
   },
 
   {
@@ -124,23 +168,26 @@ export const personalInfo = [
 export const stats = [
   {
     id: 1,
-    no: "5+",
+    no: "3",
+    label: "Anos de experiência",
     title:
-      "Anos cursando <br /> Engenharia de Computação no IFPB - Campina Grande",
+      "Formado em Engenharia da Computação pelo IFPB e com quase 3 anos de atuação profissional Full-Stack, desenvolvendo aplicações web e mobile com Laravel, React e React Native.",
   },
 
   {
     id: 2,
-    no: "10+",
+    no: "9",
+    label: "Projetos desenvolvidos",
     title:
-      "Projetos Completos e alguns outros já em andamento. <br />Alguns estão disponíveis para demonstração na próxima sessão.",
+      "Projetos profissionais, pessoais e de estudo, incluindo aplicações web, APIs e apps mobile disponíveis na seção de projetos.",
   },
 
   {
     id: 3,
     no: "11+",
+    label: "Certificados e cursos",
     title:
-      "Tenho uma diversidade de certificados abrangendo diferentes áreas, incluindo postura profissional, análise de dados e desenvolvimento web.",
+      "Certificações em diferentes áreas, incluindo desenvolvimento web, análise de dados, gestão e postura profissional.",
   },
 ];
 
@@ -149,9 +196,13 @@ export const resume = [
     id: 1,
     category: "experience",
     icon: <FaBriefcase />,
-    year: "2024 - Trabalho atual",
-    title: "Desenvolvedor de Software Júnior <span> Brainy Digital </span>",
-    desc: "Trabalho como Desenvolvedor de Software Júnior, especializado em Front-End, com foco na utilização do React.",
+    year: "Fev 2024 - Dez 2026",
+    title: "Desenvolvedor de Software Júnior (Nível 3) <span> Atuk </span>",
+    desc: "Desenvolvi aplicações Full-Stack para web e mobile com Laravel, React, React Native e TypeScript. Fui responsável técnico por um projeto, tomando decisões de arquitetura e de regras de negócio. Também atuei em integrações com APIs, MySQL, Redis, Docker e serviços externos.",
+    file: {
+      href: "/carta-recomendacao-atuk.pdf",
+      label: "Ver carta de recomendação (PDF)",
+    },
   },
   {
     id: 2,
@@ -159,16 +210,16 @@ export const resume = [
     icon: <FaBriefcase />,
     year: "2020 - 2021",
     title: "Atendente de Telemarketing <span> Orbitall by Stefanini </span>",
-    desc: "Neste trabalho, ganhei experiência em lidar com clientes e fornecer suporte eficiente, desenvolvendo habilidades de comunicação e resolução de problemas que são essenciais para interações com os usuários finais de aplicativos e sistemas.",
+    desc: "Atuei no atendimento e suporte a clientes, desenvolvendo comunicação clara, escuta ativa e resolução de problemas — habilidades que hoje aplico na construção de soluções centradas no usuário.",
   },
 
   {
     id: 4,
     category: "education",
     icon: <FaGraduationCap />,
-    year: "2019 - Cursando",
+    year: "2019 - 2024 · Concluído",
     title: "Engenharia da Computação <span> IFPB - Campina Grande</span>",
-    desc: "Adquiri conhecimentos, e continuo no aprendizado, de fundamentos em algoritmos, estruturas de dados e programação, fornecendo uma base sólida para a resolução de problemas complexos no mundo Dev. ",
+    desc: "Graduação com base sólida em algoritmos, estruturas de dados, arquitetura de computadores e engenharia de software, com foco em projetar soluções eficientes e resolver problemas complexos.",
   },
 
   {
@@ -177,7 +228,7 @@ export const resume = [
     icon: <FaGraduationCap />,
     year: "2006 - 2018",
     title: "Ensino Médio <span> Fundação Bradesco </span>",
-    desc: "Base educacional sólida e ampla, que proporcionou uma formação geral abrangente. Através dessa experiência, desenvolvi habilidades de organização, pensamento crítico e resolução de problemas, que são essenciais para o campo da tecnologia.",
+    desc: "Formação geral que fortaleceu pensamento crítico, organização e resolução de problemas — uma base de disciplina e raciocínio lógico que carrego para a tecnologia.",
   },
 ];
 
@@ -207,7 +258,7 @@ export const certifieds = [
 
   {
     id: 5,
-    title: "Microsoft World 2016 - Básico",
+    title: "Microsoft Word 2016 - Básico",
     img: C6,
   },
 
@@ -251,313 +302,285 @@ export const certifieds = [
 export const skills = [
   {
     id: 1,
-    title: "HTML",
-    icon: <FaHtml5 />,
-    percentage: "80",
+    title: "Linguagens",
+    items: [
+      {
+        title: "JavaScript",
+        icon: <BiLogoJavascript />,
+        percentage: 100,
+      },
+      {
+        title: "TypeScript",
+        icon: <SiTypescript />,
+        percentage: 100,
+      },
+      {
+        title: "PHP",
+        icon: <FaPhp />,
+        percentage: 80,
+      },
+      {
+        title: "Python",
+        icon: <FaPython />,
+        percentage: 50,
+      },
+    ],
   },
 
   {
     id: 2,
-    title: "JavaScript",
-    icon: <BiLogoJavascript />,
-    percentage: "70",
+    title: "Frameworks & Bibliotecas",
+    items: [
+      {
+        title: "React",
+        icon: <FaReact />,
+        percentage: 100,
+      },
+      {
+        title: "React Native",
+        icon: <TbBrandReactNative />,
+        percentage: 90,
+      },
+      {
+        title: "Laravel",
+        icon: <FaLaravel />,
+        percentage: 90,
+      },
+      {
+        title: "Vue",
+        icon: <SiVuedotjs />,
+        percentage: 85,
+      },
+      {
+        title: "Expo",
+        icon: <SiExpo />,
+        percentage: 85,
+      },
+    ],
   },
 
   {
     id: 3,
-    title: "CSS",
-    icon: <FaCss3Alt />,
-    percentage: "70",
+    title: "Web",
+    items: [
+      {
+        title: "HTML",
+        icon: <FaHtml5 />,
+        percentage: 100,
+      },
+      {
+        title: "CSS",
+        icon: <FaCss3Alt />,
+        percentage: 100,
+      },
+      {
+        title: "Tailwind CSS",
+        icon: <SiTailwindcss />,
+        percentage: 100,
+      },
+      {
+        title: "Sass / SCSS",
+        icon: <SiSass />,
+        percentage: 100,
+      },
+    ],
   },
 
   {
     id: 4,
-    title: "React",
-    icon: <FaReact />,
-    percentage: "75",
+    title: "Dados",
+    items: [
+      {
+        title: "MySQL",
+        icon: <SiMysql />,
+        percentage: 90,
+      },
+      {
+        title: "Redis",
+        icon: <SiRedis />,
+        percentage: 80,
+      },
+      {
+        title: "MongoDB",
+        icon: <BiLogoMongodb />,
+        percentage: 50,
+      },
+    ],
   },
 
   {
     id: 5,
-    title: "Laravel",
-    icon: <FaLaravel />,
-    percentage: "35",
+    title: "Infra & Deploy",
+    items: [
+      {
+        title: "Docker",
+        icon: <SiDocker />,
+        percentage: 75,
+      },
+      {
+        title: "Deploy",
+        icon: <TbCloudUpload />,
+        percentage: 65,
+      },
+    ],
   },
 
   {
     id: 6,
-    title: "PHP",
-    icon: <FaPhp />,
-    percentage: "40",
-  },
-
-  {
-    id: 7,
-    title: "MongoDB",
-    icon: <BiLogoMongodb />,
-    percentage: "50",
-  },
-
-  {
-    id: 8,
-    title: "Python",
-    icon: <FaPython />,
-    percentage: "68",
+    title: "Marketing & Tráfego Pago",
+    items: [
+      {
+        title: "Google Ads",
+        icon: <SiGoogleads />,
+        percentage: 90,
+      },
+      {
+        title: "Meta Ads",
+        icon: <SiMeta />,
+        percentage: 80,
+      },
+    ],
   },
 ];
 
-export const portfolio = [
+export const projectGroups = [
   {
-    id: 1,
-    img: Work1,
-    title: "MoviesLib",
-    details: [
+    id: "work",
+    title: "Trabalho",
+    subtitle: "Projetos em que atuei profissionalmente na Atuk.",
+    icon: <FaBriefcase />,
+    items: [
       {
-        icon: <FiFileText />,
-        title: "Descrição: ",
-        desc: "Este é um projeto que faz uso da API do TMDB para criar uma biblioteca de filmes. Eles são classificados de acordo com suas avaliações e além disso, é possível ver detalhes como sinopse, receita, orçamento e duração.",
+        id: 1,
+        title: "Intima.ai",
+        badge: "Atuk",
+        description:
+          "Plataforma de automação processual para escritórios de advocacia.",
+        techs: ["Vue", "Laravel", "Tailwind CSS", "MySQL", "Redis", "Docker"],
+        logo: IntimaLogo,
+        site: "https://intima.ai",
+        siteLabel: "intima.ai",
       },
       {
-        icon: <FaGithub />,
-        title: "GitHub: ",
-        desc: "github.com/FilipeMiranda22/MoviesLib",
-      },
-      {
-        icon: <FaCode />,
-        title: "Linguagem/Tecnologias : ",
-        desc: "ReactJs, JavaScript, Css, Api (TMDB)",
-      },
-      {
-        icon: <FiExternalLink />,
-        title: "Acesse: ",
-        desc: "movies-lib-alpha.vercel.app",
+        id: 2,
+        title: "Consulta Nacional",
+        badge: "Atuk",
+        description:
+          "Plataforma para consulta de dados públicos de pessoas e empresas em todo o país.",
+        techs: [
+          "Laravel",
+          "React",
+          "TypeScript",
+          "SCSS",
+          "MySQL",
+          "Redis",
+          "Docker",
+        ],
+        img: ConsultaNacionalImg,
+        site: "https://consultanacional.app",
+        siteLabel: "consultanacional.app",
       },
     ],
   },
-
   {
-    id: 2,
-    img: Work2,
-    title: "Projeto Costs",
-    details: [
+    id: "personal",
+    title: "Pessoais",
+    subtitle: "Projetos autorais mais robustos.",
+    icon: <FaRocket />,
+    items: [
       {
-        icon: <FiFileText />,
-        title: "Descrição: ",
-        desc: "Este é um site desenvolvido em React com o objetivo de aplicar conceitos básicos de CRUD juntamente com algumas regras de negócio.",
-      },
-      {
-        icon: <FaGithub />,
-        title: "GitHub: ",
-        desc: "github.com/FilipeMiranda22/projeto-costs-react",
-      },
-      {
-        icon: <FaCode />,
-        title: "Linguagens/Tecnologias: ",
-        desc: "ReactJS, Css, json-server",
-      },
-      {
-        icon: <FiExternalLink />,
-        title: "Acesse: ",
-        desc: "projeto-costs-react-theta.vercel.app",
+        id: 3,
+        title: "Entoe",
+        badge: "Full-Stack",
+        description:
+          "Aplicativo web e mobile para organizar equipes de louvor: escalas, repertórios, cifras e ensaios.",
+        techs: [
+          "Laravel",
+          "Inertia.js",
+          "React",
+          "React Native",
+          "Expo",
+          "TypeScript",
+          "Tailwind CSS",
+          "MySQL",
+          "Redis",
+          "Docker",
+          "Coolify",
+        ],
+        img: EntoeImg,
+        site: "https://entoe.com.br",
+        siteLabel: "entoe.com.br",
       },
     ],
   },
-
   {
-    id: 3,
-    img: Work3,
-    title: "Apps Diversos - 3 em 1",
-    details: [
+    id: "study",
+    title: "Estudo",
+    subtitle: "Projetos desenvolvidos em cursos e práticas de programação.",
+    icon: <FaGraduationCap />,
+    items: [
       {
-        icon: <FiFileText />,
-        title: "Descrição: ",
-        desc: "Aplicativos feitos para treinar React e lógica de programação. São eles: Conversor de números, Jogo da Vida (John Conway) e Conta de um restaurante.",
+        id: 4,
+        img: Work1,
+        title: "MoviesLib",
+        description:
+          "Biblioteca de filmes integrada à API do TMDB, com avaliações e detalhes de cada título.",
+        techs: ["React", "JavaScript", "CSS", "TMDB API"],
+        site: "https://movies-lib-alpha.vercel.app",
+        github: "https://github.com/FilipeMiranda22/MoviesLib",
       },
       {
-        icon: <FaGithub />,
-        title: "GitHub: ",
-        desc: "github.com/FilipeMiranda22/rota_das_oficinas-teste",
+        id: 5,
+        img: Work2,
+        title: "Projeto Costs",
+        description:
+          "Gerenciador de projetos com operações CRUD e regras de negócio, desenvolvido em React.",
+        techs: ["React", "CSS", "json-server"],
+        site: "https://projeto-costs-react-theta.vercel.app",
+        github: "https://github.com/FilipeMiranda22/projeto-costs-react",
       },
       {
-        icon: <FaCode />,
-        title: "Linguagem: ",
-        desc: "ReactJs",
+        id: 6,
+        img: Work3,
+        title: "Apps Diversos - 3 em 1",
+        description:
+          "Três aplicativos em React: conversor de números, Jogo da Vida de Conway e calculadora de restaurante.",
+        techs: ["React", "JavaScript"],
+        site: "https://rota-das-oficinas-teste.vercel.app",
+        github: "https://github.com/FilipeMiranda22/rota_das_oficinas-teste",
       },
       {
-        icon: <FiExternalLink />,
-        title: "Acesse: ",
-        desc: "rota-das-oficinas-teste.vercel.app",
+        id: 7,
+        img: Work4,
+        title: "Secret Word",
+        description:
+          "Jogo de adivinhação de palavras em React, com letras, dicas e tentativas.",
+        techs: ["React", "JavaScript", "CSS"],
+        site: "https://secret-word-amber-mu.vercel.app",
+        github: "https://github.com/FilipeMiranda22/secret_word",
+      },
+      {
+        id: 8,
+        img: Work5,
+        title: "Mini Blog",
+        description:
+          "Blog com cadastro, login e publicação de posts com imagens, usando Firebase e React.",
+        techs: ["React", "Firebase", "Context API", "JavaScript"],
+        site: "https://mini-blog-reactjs.vercel.app",
+        github: "https://github.com/FilipeMiranda22/mini_blog",
+      },
+      {
+        id: 9,
+        img: Work6,
+        title: "ReactGram",
+        description:
+          "Rede social inspirada no Instagram, com posts, curtidas, comentários e autenticação.",
+        techs: ["React", "Node.js", "Express", "Redux", "Context API"],
+        site: "https://reactgram-app.vercel.app",
+        github: "https://github.com/FilipeMiranda22/ReactGram",
       },
     ],
   },
-
-  {
-    id: 4,
-    img: Work4,
-    title: "Secret Word",
-    details: [
-      {
-        icon: <FiFileText />,
-        title: "Descrição: ",
-        desc: "O Secret Word é um jogo desenvolvido em React que desafia você a adivinhar uma palavra ao fornecer algumas letras e receber dicas.",
-      },
-      {
-        icon: <FaGithub />,
-        title: "GitHub: ",
-        desc: "github.com/FilipeMiranda22/secret_word",
-      },
-      {
-        icon: <FaCode />,
-        title: "Linguagem/Tecnologias: ",
-        desc: "ReactJs, JavaScript, CSS",
-      },
-      {
-        icon: <FiExternalLink />,
-        title: "Acesse: ",
-        desc: "secret-word-amber-mu.vercel.app",
-      },
-    ],
-  },
-
-  {
-    id: 5,
-    img: Work5,
-    title: "Mini Blog",
-    details: [
-      {
-        icon: <FiFileText />,
-        title: "Descrição: ",
-        desc: "Explore um Mini Blog dinâmico feito com Firebase e React, onde é possível realizar cadastro, login e publicações com imagens! Um CRUD também foi feito para manipular suas postagens na Dashboard.",
-      },
-      {
-        icon: <FaGithub />,
-        title: "GitHub: ",
-        desc: "github.com/FilipeMiranda22/mini_blog",
-      },
-      {
-        icon: <FaCode />,
-        title: "Linguagem/Tecnologias: ",
-        desc: "FireBase, ReactJs, JavaScript, CSS, ContextAPI, Autenticação",
-      },
-      {
-        icon: <FiExternalLink />,
-        title: "Acesse: ",
-        desc: "mini-blog-reactjs.vercel.app",
-      },
-    ],
-  },
-
-  {
-    id: 6,
-    img: Work6,
-    title: "ReactGram",
-    details: [
-      {
-        icon: <FiFileText />,
-        title: "Descrição: ",
-        desc: "Este projeto replica as principais características do Instagram, incluindo cadastro, login, postagens de imagens, comentários e curtidas em fotos, além de funcionalidades essenciais.",
-      },
-      {
-        icon: <FaGithub />,
-        title: "GitHub: ",
-        desc: "github.com/FilipeMiranda22/ReactGram",
-      },
-      {
-        icon: <FaCode />,
-        title: "Linguagem/Tecnologias: ",
-        desc: "Back-end: NodeJs, Multer, Express, JWTSecret... || Front-end: React, Autenticação, ContextAPI, Redux...",
-      },
-      {
-        icon: <FiExternalLink />,
-        title: "Acesse: ",
-        desc: "reactgram-app.vercel.app",
-      },
-    ],
-  },
-
-  // {
-  //   id: 7,
-  //   img: Work1,
-  //   title: "MoviesLib",
-  //   details: [
-  //     {
-  //       icon: <FiFileText />,
-  //       title: "Descrição: ",
-  //       desc: "Este é um projeto que faz uso da API do TMDB para criar uma biblioteca de filmes. Eles são classificados de acordo com suas avaliações e além disso, é possível ver detalhes como sinopse, receita, orçamento e duração.",
-  //     },
-  //     {
-  //       icon: <FaGithub />,
-  //       title: "GitHub: ",
-  //       desc: "github.com/FilipeMiranda22/MoviesLib",
-  //     },
-  //     {
-  //       icon: <FaCode />,
-  //       title: "Linguagem/Tecnologias : ",
-  //       desc: "ReactJs, JavaScript, Css, Api (TMDB)",
-  //     },
-  //     {
-  //       icon: <FiExternalLink />,
-  //       title: "Acesse: ",
-  //       desc: "movies-lib-alpha.vercel.app",
-  //     },
-  //   ],
-  // },
-
-  // {
-  //   id: 8,
-  //   img: Work1,
-  //   title: "MoviesLib",
-  //   details: [
-  //     {
-  //       icon: <FiFileText />,
-  //       title: "Descrição: ",
-  //       desc: "Este é um projeto que faz uso da API do TMDB para criar uma biblioteca de filmes. Eles são classificados de acordo com suas avaliações e além disso, é possível ver detalhes como sinopse, receita, orçamento e duração.",
-  //     },
-  //     {
-  //       icon: <FaGithub />,
-  //       title: "GitHub: ",
-  //       desc: "github.com/FilipeMiranda22/MoviesLib",
-  //     },
-  //     {
-  //       icon: <FaCode />,
-  //       title: "Linguagem/Tecnologias : ",
-  //       desc: "ReactJs, JavaScript, Css, Api (TMDB)",
-  //     },
-  //     {
-  //       icon: <FiExternalLink />,
-  //       title: "Acesse: ",
-  //       desc: "movies-lib-alpha.vercel.app",
-  //     },
-  //   ],
-  // },
-
-  // {
-  //   id: 9,
-  //   img: Work1,
-  //   title: "MoviesLib",
-  //   details: [
-  //     {
-  //       icon: <FiFileText />,
-  //       title: "Descrição: ",
-  //       desc: "Este é um projeto que faz uso da API do TMDB para criar uma biblioteca de filmes. Eles são classificados de acordo com suas avaliações e além disso, é possível ver detalhes como sinopse, receita, orçamento e duração.",
-  //     },
-  //     {
-  //       icon: <FaGithub />,
-  //       title: "GitHub: ",
-  //       desc: "github.com/FilipeMiranda22/MoviesLib",
-  //     },
-  //     {
-  //       icon: <FaCode />,
-  //       title: "Linguagem/Tecnologias : ",
-  //       desc: "ReactJs, JavaScript, Css, Api (TMDB)",
-  //     },
-  //     {
-  //       icon: <FiExternalLink />,
-  //       title: "Acesse: ",
-  //       desc: "movies-lib-alpha.vercel.app",
-  //     },
-  //   ],
-  // },
 ];
 
 export const themes = [

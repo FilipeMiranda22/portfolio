@@ -110,40 +110,58 @@
     cursor: pointer;
 }
 
-.button.disabled {
+.button.disabled,
+.button:disabled {
     opacity: 0.5;
     cursor: wait;
 }
 
 .info_desc a {
     color: var(--text-color);
+    overflow-wrap: anywhere;
 }
 
 .button-group {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 14px;
+    margin-top: 20px;
+}
+
+.button-group .button {
+    margin-top: 0;
 }
 
 .email_message {
-    opacity: 0;
-    visibility: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: 14px 20px;
+    border-radius: 999px;
     color: var(--text-white);
-    margin: 20px 15px 0;
-    padding: 15px 20px 15px 20px;
-    border-radius: 30px;
-    transition: all 0.3s ease-in-out
+    font-size: var(--small-font-size);
+    line-height: 1.3;
+    text-align: center;
+    animation: contact-feedback-in 0.25s ease-out;
+}
+
+@keyframes contact-feedback-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .email_message.success {
     background-color: hsl(123, 86%, 31%);
 }
 
-.email_message.error-empty,
 .email_message.error {
     background-color: hsl(2, 84%, 37%);
-}
-
-.email_message.show {
-    opacity: 1;
-    visibility: visible;
 }

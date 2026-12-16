@@ -1,15 +1,21 @@
-import { FaWhatsapp, FaLinkedinIn, FaGithub } from "react-icons/fa";
-
-import emailjs from "emailjs-com";
-
+import { useEffect, useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
+import { FaEnvelope, FaWhatsapp, FaLinkedinIn, FaGithub } from "react-icons/fa";
 import { FiSend } from "react-icons/fi";
-
+import Reveal from "../components/Reveal";
 import "./Contact.css";
-import { useState } from "react";
 
-const serviceId = import.meta.env.VITE_SERVICE_ID_EMAIL;
-const templateId = import.meta.env.VITE_TEMPLATE_ID_EMAIL;
-const userId = import.meta.env.VITE_API_KEY;
+const serviceId = import.meta.env.VITE_SERVICE_ID_EMAIL || "contactGmail";
+const templateId = import.meta.env.VITE_TEMPLATE_ID_EMAIL || "template_aa55hye";
+const publicKey = import.meta.env.VITE_API_KEY || "mLIGOG_HCtXuYMcRa";
+
+const feedbackMessages = {
+  "error-empty": "Preencha todos os campos, por favor!",
+  "error-email": "Informe um e-mail válido.",
+  success: "E-mail enviado com sucesso!",
+  error:
+    "Não foi possível enviar o e-mail agora. Tente novamente ou fale pelo WhatsApp.",
+};
 
 const Contact = () => {
   const [isDisabled, setIsDisabled] = useState(false);
@@ -19,62 +25,94 @@ const Contact = () => {
   const [message, setMessage] = useState("");
   const [showMessage, setShowMessage] = useState(false);
   const [typeMessage, setTypeMessage] = useState("");
+  const feedbackTimer = useRef(null);
 
-  const sendEmail = (e) => {
-    e.preventDefault();
+  const clearFeedbackTimer = () => {
+    if (feedbackTimer.current) {
+      clearTimeout(feedbackTimer.current);
+      feedbackTimer.current = null;
+    }
+  };
 
-    // Verifica se os campos estão preenchidos antes de enviar o email
-    if (!name || !email || !subject || !message) {
-      setShowMessage(true);
-      setTypeMessage("error-empty");
-      setTimeout(() => {
-        setShowMessage(false);
-      }, 4000);
+  const showFeedback = (type, duration) => {
+    clearFeedbackTimer();
+    setTypeMessage(type);
+    setShowMessage(true);
+    feedbackTimer.current = setTimeout(() => {
+      setShowMessage(false);
+    }, duration);
+  };
+
+  useEffect(() => {
+    return () => clearFeedbackTimer();
+  }, []);
+
+  const sendEmail = async (event) => {
+    event.preventDefault();
+
+    if (isDisabled) return;
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedSubject = subject.trim();
+    const trimmedMessage = message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedSubject || !trimmedMessage) {
+      showFeedback("error-empty", 4000);
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      showFeedback("error-email", 4000);
       return;
     }
 
     setIsDisabled(true);
+    clearFeedbackTimer();
+    setShowMessage(false);
 
-    emailjs
-      .sendForm(serviceId, templateId, e.target, userId)
-      .then(() => {
-        setIsDisabled(false);
-        setName("");
-        setEmail("");
-        setSubject("");
-        setMessage("");
-        setShowMessage(true);
-        setTypeMessage("success");
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          from_name: trimmedName,
+          email: trimmedEmail,
+          subject: trimmedSubject,
+          message: trimmedMessage,
+        },
+        { publicKey }
+      );
 
-        // Limpa a mensagem após 5 segundos
-        setTimeout(() => {
-          setShowMessage(false);
-        }, 5000);
-      })
-      .catch((error) => {
-        console.error("Erro ao enviar o email:", error);
-        setShowMessage(true);
-        setTypeMessage("error");
-        setIsDisabled(false);
-        setTimeout(() => {
-          setShowMessage(false);
-        }, 7000);
-      });
+      setName("");
+      setEmail("");
+      setSubject("");
+      setMessage("");
+      showFeedback("success", 5000);
+    } catch (error) {
+      console.error("Erro ao enviar o email:", error);
+      showFeedback("error", 7000);
+    } finally {
+      setIsDisabled(false);
+    }
   };
+
+  const feedbackClass =
+    typeMessage === "success" ? "success" : typeMessage ? "error" : "";
 
   return (
     <section id="contact" className="contact section">
-      <h2 className="section_title">
+      <Reveal as="h2" className="section_title">
         Fale <span>Comigo!</span>
-      </h2>
+      </Reveal>
 
       <div className="contact_container container grid">
-        <div className="contact_data">
+        <Reveal className="contact_data">
           <h3 className="contact_title">Não seja Tímido</h3>
           <p className="contact_description">
-            Caso tenha gostado do meu trabalho, <br /> preencha o formulário ao
-            lado e envie <br /> um e-mail para mim. Se preferir, também <br />{" "}
-            pode entrar em contato através do <br /> WhatsApp logo abaixo:
+            Caso tenha gostado do meu trabalho, preencha o formulário ao lado e
+            envie um e-mail para mim. Se preferir, também pode entrar em contato
+            através do WhatsApp logo abaixo:
           </p>
           <div className="contact_info">
             <div className="info_item">
@@ -82,6 +120,7 @@ const Contact = () => {
                 href="https://api.whatsapp.com/send/?phone=5583988729338&text&type=phone_number&app_absent=0"
                 target="_blank"
                 rel="noreferrer"
+                aria-label="Falar pelo WhatsApp"
               >
                 <FaWhatsapp className="info_icon" />
               </a>
@@ -98,6 +137,23 @@ const Contact = () => {
                 </h4>
               </div>
             </div>
+
+            <div className="info_item">
+              <a
+                href="mailto:filipe.miranda.dev@gmail.com"
+                aria-label="Enviar e-mail para Filipe"
+              >
+                <FaEnvelope className="info_icon" />
+              </a>
+              <div>
+                <span className="info_title">E-mail</span>
+                <h4 className="info_desc">
+                  <a href="mailto:filipe.miranda.dev@gmail.com">
+                    filipe.miranda.dev@gmail.com
+                  </a>
+                </h4>
+              </div>
+            </div>
           </div>
 
           <div className="contact_socials">
@@ -106,6 +162,7 @@ const Contact = () => {
               target="_blank"
               rel="noreferrer"
               className="contact_social-link"
+              aria-label="LinkedIn"
             >
               <FaLinkedinIn />
             </a>
@@ -114,13 +171,20 @@ const Contact = () => {
               target="_blank"
               rel="noreferrer"
               className="contact_social-link"
+              aria-label="GitHub"
             >
               <FaGithub />
             </a>
           </div>
-        </div>
+        </Reveal>
 
-        <form onSubmit={sendEmail} className="contact_form">
+        <Reveal
+          as="form"
+          onSubmit={sendEmail}
+          className="contact_form"
+          delay={0.1}
+          noValidate
+        >
           <div className="form_input-group">
             <div className="form_input-div">
               <input
@@ -128,6 +192,9 @@ const Contact = () => {
                 placeholder="Seu Nome"
                 className="form_control"
                 name="from_name"
+                autoComplete="name"
+                aria-label="Seu nome"
+                required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
               />
@@ -138,6 +205,9 @@ const Contact = () => {
                 placeholder="Seu E-mail"
                 className="form_control"
                 name="email"
+                autoComplete="email"
+                aria-label="Seu e-mail"
+                required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
@@ -148,6 +218,8 @@ const Contact = () => {
                 placeholder="Seu Assunto"
                 className="form_control"
                 name="subject"
+                aria-label="Assunto"
+                required
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
               />
@@ -159,34 +231,36 @@ const Contact = () => {
               className="form_control textarea"
               placeholder="Sua Mensagem"
               name="message"
+              aria-label="Mensagem"
+              required
               value={message}
               onChange={(e) => setMessage(e.target.value)}
             ></textarea>
 
             <div className="button-group">
-              <button className={`button ${isDisabled ? "disabled" : ""}`}>
-                Enviar
+              <button
+                type="submit"
+                className={`button ${isDisabled ? "disabled" : ""}`}
+                disabled={isDisabled}
+              >
+                {isDisabled ? "Enviando..." : "Enviar"}
                 <span className="button_icon contact_button-icon">
                   <FiSend />
                 </span>
               </button>
 
-              <div
-                className={`email_message ${
-                  typeMessage === "success" ? "success" : "error-empty"
-                } ${showMessage && "show"}`}
-              >
-                {typeMessage === "error-empty"
-                  ? "Preencha todos os campos, por favor!"
-                  : typeMessage === "success"
-                  ? "E-mail enviado com sucesso!"
-                  : typeMessage === "error"
-                  ? "Houve um problema ao enviar o email, tente novamente!"
-                  : ""}
-              </div>
+              {showMessage && typeMessage && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className={`email_message ${feedbackClass} show`}
+                >
+                  {feedbackMessages[typeMessage]}
+                </div>
+              )}
             </div>
           </div>
-        </form>
+        </Reveal>
       </div>
     </section>
   );
