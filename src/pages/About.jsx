@@ -1,4 +1,4 @@
-import { FaDownload } from "react-icons/fa";
+import { FaFileAlt } from "react-icons/fa";
 import Info from "../components/Info";
 import Stats from "../components/Stats";
 import Skills from "../components/Skills";
@@ -35,15 +35,15 @@ const About = () => {
             </div>
 
             <a
-              href="https://drive.google.com/file/d/1i_0iIIsIDuhDZH5vPQybBLF4uN0SQ8Ix/view?usp=sharing"
+              href="/curriculo/"
               className="button"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Visualizar Cv
+              Visualizar Currículo
               <span className="sr-only"> (abre em nova aba)</span>
               <span className="button_icon" aria-hidden="true">
-                <FaDownload />
+                <FaFileAlt />
               </span>
             </a>
           </Reveal>

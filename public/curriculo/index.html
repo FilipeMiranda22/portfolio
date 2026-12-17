@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b101b" />
+    <meta
+      name="description"
+      content="Currículo online de Filipe Miranda, desenvolvedor Full-Stack especializado em aplicações web e mobile com React, React Native, Laravel e TypeScript."
+    />
+    <title>Currículo | Filipe Miranda</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue: #3f6be0;
+        --blue-dark: #2f58d6;
+        --blue-light: #8fb2ff;
+        --navy-900: #090d17;
+        --navy-800: #0d1424;
+        --navy-700: #16213d;
+        --body-bg: hsl(0, 0%, 7%);
+        --body-font: "Open Sans", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        --heading-font: "Poppins", var(--body-font);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100vh;
+        padding: 28px 24px 36px;
+        font-family: var(--body-font);
+        font-size: 14px;
+        line-height: 1.55;
+        color: #273043;
+        background:
+          radial-gradient(
+            circle at 12% 0%,
+            hsla(225, 73%, 57%, 0.22),
+            transparent 34rem
+          ),
+          radial-gradient(
+            circle at 88% 8%,
+            hsla(225, 87%, 62%, 0.12),
+            transparent 30rem
+          ),
+          var(--body-bg);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      :focus-visible {
+        outline: 3px solid #9fc0ff;
+        outline-offset: 3px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .skip-link {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 100;
+        padding: 10px 16px;
+        border: 2px solid #9fc0ff;
+        border-radius: 8px;
+        background: var(--navy-700);
+        color: #fff;
+        font-family: var(--heading-font);
+        font-size: 13px;
+        font-weight: 600;
+        transform: translateY(-200%);
+        transition: transform 0.2s ease;
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      /* Top bar */
+      .topbar {
+        width: 100%;
+        max-width: 1080px;
+        margin: 0 auto 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #fff;
+        font-family: var(--heading-font);
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+
+      .brand img {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+      }
+
+      .brand-sep {
+        color: var(--blue-light);
+        margin-inline: 2px;
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 17px;
+        border: 1px solid rgba(143, 178, 255, 0.34);
+        border-radius: 999px;
+        background: rgba(17, 26, 48, 0.6);
+        color: #eaf0ff;
+        font-family: var(--heading-font);
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.2;
+        transition:
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .btn svg {
+        width: 15px;
+        height: 15px;
+        flex: 0 0 auto;
+      }
+
+      .btn:hover {
+        border-color: #6f9bff;
+        background: rgba(63, 107, 224, 0.24);
+        color: #fff;
+      }
+
+      .btn-primary {
+        border-color: var(--blue);
+        background: var(--blue);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        border-color: var(--blue-dark);
+        background: var(--blue-dark);
+      }
+
+      /* Resume sheet */
+      .resume {
+        width: 100%;
+        max-width: 1080px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 320px minmax(0, 1fr);
+        border: 1px solid rgba(143, 178, 255, 0.16);
+        border-radius: 24px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 24px 70px hsla(0, 0%, 0%, 0.45);
+      }
+
+      /* Sidebar */
+      .sidebar {
+        padding: 34px 28px 32px;
+        background: linear-gradient(
+          165deg,
+          var(--navy-700) 0%,
+          var(--navy-800) 48%,
+          var(--navy-900) 100%
+        );
+        color: #dfe7f5;
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+        min-width: 0;
+      }
+
+      .identity {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .photo-wrap {
+        width: 168px;
+        height: 168px;
+        padding: 4px;
+        border-radius: 22px;
+        background: linear-gradient(145deg, #6f9bff, #2f58d6);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+        flex: 0 0 auto;
+      }
+
+      .photo-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 27%;
+        border-radius: 18px;
+      }
+
+      .name {
+        font-family: var(--heading-font);
+        font-size: 32px;
+        line-height: 1.05;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #fff;
+      }
+
+      .role {
+        margin-top: 8px;
+        font-family: var(--heading-font);
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--blue-light);
+      }
+
+      .side-heading {
+        padding-bottom: 8px;
+        margin-bottom: 13px;
+        border-bottom: 1px solid rgba(143, 178, 255, 0.3);
+        font-family: var(--heading-font);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--blue-light);
+      }
+
+      .contact-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        font-size: 13px;
+        line-height: 1.4;
+        color: #d7e0f0;
+        overflow-wrap: anywhere;
+        transition: color 0.2s ease;
+      }
+
+      a.contact-item:hover {
+        color: #fff;
+      }
+
+      .contact-item svg {
+        width: 16px;
+        height: 16px;
+        margin-top: 2px;
+        flex: 0 0 auto;
+        color: var(--blue-light);
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .skill-title {
+        margin-bottom: 3px;
+        font-family: var(--body-font);
+        font-size: 13px;
+        font-weight: 600;
+        color: #fff;
+      }
+
+      .skill-list {
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: #b9c5dc;
+      }
+
+      .lang-list {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .lang-item {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 13px;
+        color: #d7e0f0;
+      }
+
+      .lang-item span:last-child {
+        color: #9fb0cc;
+        text-align: right;
+      }
+
+      /* Main content */
+      .main {
+        padding: 38px 40px 38px;
+        display: flex;
+        flex-direction: column;
+        gap: 27px;
+        min-width: 0;
+      }
+
+      .section {
+        min-width: 0;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        font-family: var(--heading-font);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.075em;
+        text-transform: uppercase;
+        color: #0f1a2e;
+      }
+
+      .section-title::before {
+        content: "";
+        width: 4px;
+        height: 17px;
+        border-radius: 2px;
+        background: var(--blue);
+        flex: 0 0 auto;
+      }
+
+      .section-title::after {
+        content: "";
+        height: 1px;
+        background: #dbe3f2;
+        flex: 1 1 auto;
+      }
+
+      .summary {
+        font-size: 14.5px;
+        line-height: 1.65;
+        color: #3a4459;
+      }
+
+      .summary strong {
+        color: #1b2944;
+        font-weight: 700;
+      }
+
+      .entry {
+        margin-bottom: 20px;
+      }
+
+      .entry:last-child {
+        margin-bottom: 0;
+      }
+
+      .entry-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 6px 14px;
+        flex-wrap: wrap;
+      }
+
+      .entry-title {
+        font-family: var(--heading-font);
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: #14203a;
+      }
+
+      .entry-title .company {
+        color: var(--blue);
+        font-weight: 600;
+      }
+
+      .entry-period {
+        font-size: 12px;
+        font-weight: 600;
+        color: #68758f;
+        white-space: nowrap;
+      }
+
+      .bullets {
+        list-style: none;
+        margin-top: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .bullets li {
+        position: relative;
+        padding-left: 15px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: #3a4459;
+      }
+
+      .bullets li::before {
+        content: "";
+        position: absolute;
+        left: 2px;
+        top: 8px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--blue);
+      }
+
+      /* Projects */
+      .project {
+        margin-bottom: 18px;
+      }
+
+      .project:last-child {
+        margin-bottom: 0;
+      }
+
+      .project-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4px 14px;
+        flex-wrap: wrap;
+      }
+
+      .project-name {
+        font-family: var(--heading-font);
+        font-size: 14.5px;
+        font-weight: 600;
+        color: #14203a;
+      }
+
+      .project-name .tag {
+        margin-left: 7px;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--blue);
+      }
+
+      .project-link {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--blue);
+        white-space: nowrap;
+        transition: color 0.2s ease;
+      }
+
+      .project-link:hover {
+        color: var(--blue-dark);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .project-desc {
+        margin-top: 3px;
+        font-size: 13.8px;
+        line-height: 1.55;
+        color: #3a4459;
+      }
+
+      .project-tech {
+        margin-top: 4px;
+        font-size: 12px;
+        line-height: 1.5;
+        color: #6a768f;
+      }
+
+      .project-tech b {
+        color: #4a5670;
+        font-weight: 600;
+      }
+
+      /* Education */
+      .edu-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .edu-item .entry-title {
+        font-size: 14.5px;
+      }
+
+      /* Certifications */
+      .cert-columns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 28px;
+      }
+
+      .cert-col {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        min-width: 0;
+      }
+
+      .cert-group-title {
+        font-family: var(--heading-font);
+        font-size: 12px;
+        font-weight: 600;
+        color: #14203a;
+      }
+
+      .cert-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        list-style: none;
+      }
+
+      .cert-item {
+        position: relative;
+        padding-left: 14px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #3a4459;
+      }
+
+      .cert-item::before {
+        content: "";
+        position: absolute;
+        left: 2px;
+        top: 8px;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--blue);
+      }
+
+      .cert-item a {
+        color: #1b2944;
+        font-weight: 700;
+        text-decoration: underline;
+        text-decoration-color: rgba(63, 107, 224, 0.45);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+        transition:
+          color 0.2s ease,
+          text-decoration-color 0.2s ease;
+      }
+
+      .cert-item a:hover {
+        color: var(--blue-dark);
+        text-decoration-color: currentColor;
+      }
+
+      .cert-item .muted {
+        color: #6a768f;
+        font-weight: 400;
+      }
+
+      .page-footer {
+        width: 100%;
+        max-width: 1080px;
+        margin: 18px auto 0;
+        text-align: center;
+        font-size: 12px;
+        line-height: 1.6;
+        color: #9ba6bb;
+      }
+
+      .page-footer a {
+        color: #b9c7e6;
+        text-decoration: underline;
+        text-decoration-color: rgba(143, 178, 255, 0.4);
+        text-underline-offset: 3px;
+        transition: color 0.2s ease;
+      }
+
+      .page-footer a:hover {
+        color: #fff;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        body {
+          padding: 18px 16px 28px;
+        }
+
+        .resume {
+          grid-template-columns: 1fr;
+          border-radius: 20px;
+        }
+
+        .sidebar {
+          padding: 26px 24px 24px;
+          gap: 22px;
+        }
+
+        .identity {
+          flex-direction: row;
+          align-items: center;
+          gap: 16px;
+        }
+
+        .photo-wrap {
+          width: 104px;
+          height: 104px;
+          border-radius: 17px;
+        }
+
+        .photo-wrap img {
+          border-radius: 13px;
+        }
+
+        .name {
+          font-size: 26px;
+        }
+
+        .contact-list {
+          grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+          gap: 10px 18px;
+        }
+
+        .skills-grid {
+          grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+          gap: 14px 22px;
+        }
+
+        .main {
+          padding: 28px 24px 30px;
+          gap: 24px;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .topbar {
+          margin-bottom: 16px;
+        }
+
+        .brand {
+          font-size: 14px;
+        }
+
+        .topbar-actions {
+          width: 100%;
+        }
+
+        .btn {
+          flex: 1 1 auto;
+          padding: 10px 14px;
+        }
+
+        .main {
+          padding: 24px 20px 26px;
+        }
+
+        .cert-columns {
+          grid-template-columns: 1fr;
+        }
+
+        .summary {
+          text-align: left;
+        }
+      }
+
+      @media (max-width: 460px) {
+        body {
+          padding: 14px 12px 24px;
+        }
+
+        .sidebar {
+          padding: 22px 19px 22px;
+        }
+
+        .identity {
+          align-items: flex-start;
+        }
+
+        .photo-wrap {
+          width: 86px;
+          height: 86px;
+        }
+
+        .name {
+          font-size: 23px;
+        }
+
+        .role {
+          font-size: 10.5px;
+        }
+
+        .entry-title {
+          font-size: 14px;
+        }
+
+        .entry-period {
+          font-size: 11.5px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+
+      @media print {
+        @page {
+          size: A4;
+          margin: 10mm;
+        }
+
+        body {
+          padding: 0;
+          background: #fff;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        .skip-link,
+        .topbar,
+        .page-footer {
+          display: none !important;
+        }
+
+        .resume {
+          max-width: none;
+          grid-template-columns: 62mm minmax(0, 1fr);
+          border: 0;
+          border-radius: 0;
+          box-shadow: none;
+          overflow: visible;
+        }
+
+        .sidebar {
+          padding: 7mm 6mm;
+          gap: 5mm;
+        }
+
+        .identity {
+          gap: 4mm;
+        }
+
+        .photo-wrap {
+          width: 36mm;
+          height: 36mm;
+        }
+
+        .name {
+          font-size: 20pt;
+        }
+
+        .main {
+          padding: 7mm 7mm 6mm;
+          gap: 4.5mm;
+        }
+
+        .entry,
+        .project {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#curriculo-conteudo">Pular para o conteúdo</a>
+
+    <header class="topbar" aria-label="Ações do currículo">
+      <a class="brand" href="/" target="_blank" rel="noopener noreferrer">
+        <img src="/favicon.svg" alt="" width="34" height="34" />
+        <span>Currículo <span class="brand-sep">/</span> Filipe Miranda</span>
+      </a>
+
+      <nav class="topbar-actions" aria-label="Ações">
+        <a
+          class="btn"
+          href="/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M19 12H5" />
+            <path d="m12 19-7-7 7-7" />
+          </svg>
+          Voltar ao portfólio
+          <span class="sr-only"> (abre em nova aba)</span>
+        </a>
+
+        <a
+          class="btn btn-primary"
+          href="/curriculo-filipe-miranda.pdf"
+          download="Curriculo - Filipe Miranda.pdf"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M12 15V3" />
+          </svg>
+          Baixar PDF
+        </a>
+      </nav>
+    </header>
+
+    <main id="curriculo-conteudo" class="resume" tabindex="-1">
+      <aside
+        class="sidebar"
+        aria-label="Informações pessoais, contato e habilidades"
+      >
+        <div class="identity">
+          <div class="photo-wrap">
+            <img
+              src="./foto.webp"
+              alt="Foto de Filipe Miranda"
+              width="880"
+              height="1280"
+            />
+          </div>
+          <div>
+            <h1 class="name">Filipe Miranda</h1>
+            <p class="role">Desenvolvedor Full-Stack</p>
+          </div>
+        </div>
+
+        <section class="side-section" aria-labelledby="contato-title">
+          <h2 class="side-heading" id="contato-title">Contato</h2>
+          <div class="contact-list">
+            <a
+              class="contact-item"
+              href="https://wa.me/5583988729338"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"
+                />
+              </svg>
+              <span>(83) 98872-9338</span>
+              <span class="sr-only"> (abre em nova aba)</span>
+            </a>
+
+            <a
+              class="contact-item"
+              href="mailto:filipe.miranda.dev@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a2 2 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>filipe.miranda.dev@gmail.com</span>
+            </a>
+
+            <a
+              class="contact-item"
+              href="https://www.linkedin.com/in/filipemiranda22/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="linkedin.com/in/filipemiranda22"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+              <span>LinkedIn</span>
+              <span class="sr-only"> (abre em nova aba)</span>
+            </a>
+
+            <a
+              class="contact-item"
+              href="https://github.com/FilipeMiranda22"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="github.com/FilipeMiranda22"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                />
+              </svg>
+              <span>GitHub</span>
+              <span class="sr-only"> (abre em nova aba)</span>
+            </a>
+
+            <a
+              class="contact-item"
+              href="https://my-portfolio-steel-iota.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="my-portfolio-steel-iota.vercel.app"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path
+                  d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                />
+              </svg>
+              <span>Portfólio</span>
+              <span class="sr-only"> (abre em nova aba)</span>
+            </a>
+
+            <div class="contact-item">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Campina Grande, Paraíba, Brasil</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="side-section" aria-labelledby="habilidades-title">
+          <h2 class="side-heading" id="habilidades-title">
+            Habilidades Técnicas
+          </h2>
+          <div class="skills-grid">
+            <div class="skill-group">
+              <h3 class="skill-title">Linguagens</h3>
+              <p class="skill-list">JavaScript · TypeScript · PHP</p>
+            </div>
+
+            <div class="skill-group">
+              <h3 class="skill-title">Frameworks &amp; Bibliotecas</h3>
+              <p class="skill-list">
+                React · Next.js · React Native · Expo · Vue · Laravel · Tailwind
+                CSS
+              </p>
+            </div>
+
+            <div class="skill-group">
+              <h3 class="skill-title">Infra &amp; Integrações</h3>
+              <p class="skill-list">
+                Inertia.js · Docker · AWS S3 · Google OAuth · Play Billing
+              </p>
+            </div>
+
+            <div class="skill-group">
+              <h3 class="skill-title">Dados</h3>
+              <p class="skill-list">MySQL · Redis</p>
+            </div>
+
+            <div class="skill-group">
+              <h3 class="skill-title">Marketing &amp; Tráfego Pago</h3>
+              <p class="skill-list">Google Ads · Meta Ads</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="side-section" aria-labelledby="idiomas-title">
+          <h2 class="side-heading" id="idiomas-title">Idiomas</h2>
+          <div class="lang-list">
+            <div class="lang-item">
+              <span>Português</span><span>Nativo</span>
+            </div>
+            <div class="lang-item">
+              <span>Inglês</span><span>Intermediário</span>
+            </div>
+            <div class="lang-item">
+              <span>Espanhol</span><span>Iniciante</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <div class="main">
+        <section class="section" aria-labelledby="resumo-title">
+          <h2 class="section-title" id="resumo-title">
+            Resumo Profissional
+          </h2>
+          <p class="summary">
+            Desenvolvedor <strong>Full-Stack</strong> formado em Engenharia da
+            Computação pelo IFPB, com quase 3 anos de experiência. Especialidade
+            em front-end e mobile, com experiência no back-end para construir
+            aplicações completas, do banco à interface, sempre com foco em
+            soluções funcionais e boa experiência para o usuário.
+          </p>
+        </section>
+
+        <section class="section" aria-labelledby="experiencia-title">
+          <h2 class="section-title" id="experiencia-title">
+            Experiência Profissional
+          </h2>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3 class="entry-title">
+                Desenvolvedor de Software Júnior (Nível 3)
+                <span class="company">· Atuk</span>
+              </h3>
+              <p class="entry-period">Fev 2024 – Dez 2026</p>
+            </div>
+            <ul class="bullets">
+              <li>
+                Desenvolvi aplicações Full-Stack para web e mobile com Laravel,
+                React, React Native e TypeScript.
+              </li>
+              <li>
+                Fui responsável técnico por um projeto, tomando decisões de
+                arquitetura e de regras de negócio.
+              </li>
+              <li>
+                Atuei em integrações com APIs, MySQL, Redis, Docker e serviços
+                externos.
+              </li>
+            </ul>
+          </article>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3 class="entry-title">
+                Atendente de Telemarketing
+                <span class="company">· Orbitall by Stefanini</span>
+              </h3>
+              <p class="entry-period">2020 – 2021</p>
+            </div>
+            <ul class="bullets">
+              <li>
+                Atuei no atendimento e suporte a clientes, desenvolvendo
+                comunicação clara, escuta ativa e resolução de problemas.
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="section" aria-labelledby="projetos-title">
+          <h2 class="section-title" id="projetos-title">
+            Projetos em Destaque
+          </h2>
+
+          <article class="project">
+            <div class="project-head">
+              <h3 class="project-name">
+                Intima.ai <span class="tag">Atuk</span>
+              </h3>
+              <a
+                class="project-link"
+                href="https://intima.ai"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                intima.ai
+                <span class="sr-only"> (abre em nova aba)</span>
+              </a>
+            </div>
+            <p class="project-desc">
+              Plataforma de automação processual para escritórios de advocacia.
+            </p>
+            <p class="project-tech">
+              <b>Tecnologias:</b> Vue · Laravel · MySQL · Redis · AWS S3 · Docker
+            </p>
+          </article>
+
+          <article class="project">
+            <div class="project-head">
+              <h3 class="project-name">
+                Consulta Nacional <span class="tag">Atuk</span>
+              </h3>
+              <a
+                class="project-link"
+                href="https://consultanacional.app"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                consultanacional.app
+                <span class="sr-only"> (abre em nova aba)</span>
+              </a>
+            </div>
+            <p class="project-desc">
+              Plataforma para consulta de dados públicos de pessoas e empresas
+              em todo o país.
+            </p>
+            <p class="project-tech">
+              <b>Tecnologias:</b> Laravel · React · TypeScript · MySQL · Redis ·
+              Docker
+            </p>
+          </article>
+
+          <article class="project">
+            <div class="project-head">
+              <h3 class="project-name">
+                Entoe <span class="tag">Full-Stack</span>
+              </h3>
+              <a
+                class="project-link"
+                href="https://entoe.com.br"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                entoe.com.br
+                <span class="sr-only"> (abre em nova aba)</span>
+              </a>
+            </div>
+            <p class="project-desc">
+              Aplicativo web e mobile para organizar equipes de louvor:
+              escalas, repertórios, cifras e ensaios.
+            </p>
+            <p class="project-tech">
+              <b>Tecnologias:</b> Laravel · Inertia.js · React Native · Expo ·
+              TypeScript · MySQL
+            </p>
+          </article>
+
+          <article class="project">
+            <div class="project-head">
+              <h3 class="project-name">
+                Site Louvor <span class="tag">Full-Stack</span>
+              </h3>
+              <a
+                class="project-link"
+                href="https://site-louvor-ipa.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                site-louvor-ipa.vercel.app
+                <span class="sr-only"> (abre em nova aba)</span>
+              </a>
+            </div>
+            <p class="project-desc">
+              Projeto pessoal para o grupo de louvor da igreja local, com hinos,
+              cifras interativas, diagramas de acordes e vozes de harmonia.
+            </p>
+            <p class="project-tech">
+              <b>Tecnologias:</b> Next.js · React · TypeScript · Tailwind CSS ·
+              Laravel · PostgreSQL
+            </p>
+          </article>
+        </section>
+
+        <section class="section" aria-labelledby="formacao-title">
+          <h2 class="section-title" id="formacao-title">
+            Formação Acadêmica
+          </h2>
+          <div class="edu-list">
+            <div class="edu-item">
+              <div class="entry-head">
+                <h3 class="entry-title">
+                  Engenharia da Computação
+                  <span class="company">· IFPB - Campina Grande</span>
+                </h3>
+                <p class="entry-period">2019 – 2024 · Concluído</p>
+              </div>
+            </div>
+
+            <div class="edu-item">
+              <div class="entry-head">
+                <h3 class="entry-title">
+                  Ensino Médio
+                  <span class="company">· Fundação Bradesco</span>
+                </h3>
+                <p class="entry-period">2006 – 2018</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="certificacoes-title">
+          <h2 class="section-title" id="certificacoes-title">
+            Certificações
+          </h2>
+          <div class="cert-columns">
+            <div class="cert-col">
+              <ul class="cert-list">
+                <li class="cert-item">
+                  <a
+                    href="/curriculo/certificados/react-do-zero-a-maestria.webp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Abrir certificado: React do Zero a Maestria"
+                  >React do Zero a Maestria</a>
+                  <span class="muted"> — Udemy</span>
+                  <span class="sr-only"> (abre em nova aba)</span>
+                </li>
+                <li class="cert-item">
+                  <a
+                    href="/curriculo/certificados/semana-omnistack-11.webp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Abrir certificado: Semana Omnistack 11"
+                  >Semana Omnistack 11</a>
+                  <span class="sr-only"> (abre em nova aba)</span>
+                </li>
+                <li class="cert-item">
+                  <a
+                    href="/curriculo/certificados/scrum-fundamentals.webp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Abrir certificado: Scrum Fundamentals"
+                  >Scrum Fundamentals</a>
+                  <span class="sr-only"> (abre em nova aba)</span>
+                </li>
+                <li class="cert-item">
+                  <a
+                    href="/curriculo/certificados/accenture-academy-oracle-brm.webp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Abrir certificado: Accenture Academy - Tech's Cool: Oracle BRM"
+                  >Accenture Academy</a>
+                  <span class="muted"> — Tech's Cool: Oracle BRM</span>
+                  <span class="sr-only"> (abre em nova aba)</span>
+                </li>
+              </ul>
+
+              <p class="cert-group-title">Fundação Bradesco</p>
+              <ul class="cert-list">
+                <li class="cert-item">
+                  <a
+                    href="/curriculo/certificados/microsoft-word-2016-basico.webp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Abrir certificado: Microsoft Word 2016 - Básico"
+                  >Microsoft Word 2016 — Básico</a>
+                  <span class="sr-only"> (abre em nova aba)</span>
+                </li>
+                <li class="cert-item">
+                  <a
+                    href="/curriculo/certificados/microsoft-excel-2016-basico.webp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Abrir certificado: Microsoft Excel 2016 - Básico"
+                  >Microsoft Excel 2016 — Básico</a>
+                  <span class="sr-only"> (abre em nova aba)</span>
+                </li>
+                <li class="cert-item">
+                  <a
+                    href="/curriculo/certificados/postura-e-imagem-profissional-pip.webp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Abrir certificado: Postura e Imagem Profissional (PIP)"
+                  >Postura e Imagem Profissional (PIP)</a>
+                  <span class="sr-only"> (abre em nova aba)</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="cert-col">
+              <p class="cert-group-title">Análise de Dados — Google/Coursera</p>
+              <ul class="cert-list">
+                <li class="cert-item">
+                  <a
+                    href="/curriculo/certificados/analise-de-dados-fundamentos.webp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Abrir certificado: Fundamentos: dados, dados, em todos os lugares"
+                  >Fundamentos: dados, dados, em todos os lugares</a>
+                  <span class="sr-only"> (abre em nova aba)</span>
+                </li>
+                <li class="cert-item">
+                  <a
+                    href="/curriculo/certificados/analise-de-dados-fazer-perguntas.webp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Abrir certificado: Fazer perguntas para tomar decisões com base em dados"
+                  >Fazer perguntas para tomar decisões com base em dados</a>
+                  <span class="sr-only"> (abre em nova aba)</span>
+                </li>
+                <li class="cert-item">
+                  <a
+                    href="/curriculo/certificados/analise-de-dados-preparar-dados.webp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Abrir certificado: Preparar os Dados para Exploração"
+                  >Preparar os Dados para Exploração</a>
+                  <span class="sr-only"> (abre em nova aba)</span>
+                </li>
+                <li class="cert-item">
+                  <a
+                    href="/curriculo/certificados/analise-de-dados-processar-dados.webp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Abrir certificado: Processar os dados para limpá-los"
+                  >Processar os dados para limpá-los</a>
+                  <span class="sr-only"> (abre em nova aba)</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <p>
+        Currículo online de Filipe Miranda · Atualizado em dezembro de 2026 ·
+        <a
+          href="/curriculo-filipe-miranda-ats.pdf"
+          download="Curriculo ATS - Filipe Miranda.pdf"
+          target="_blank"
+          rel="noopener"
+        >Baixar versão ATS (coluna única)</a>
+      </p>
+    </footer>
+  </body>
+</html>
