@@ -223,6 +223,7 @@ const Contact = () => {
                 className="form_control"
                 name="from_name"
                 autoComplete="name"
+                placeholder="Seu nome"
                 required
                 value={name}
                 onChange={(e) => {
@@ -242,6 +243,7 @@ const Contact = () => {
                 className="form_control"
                 name="email"
                 autoComplete="email"
+                placeholder="seuemail@email.com"
                 required
                 value={email}
                 onChange={(e) => {
@@ -260,6 +262,7 @@ const Contact = () => {
                 type="text"
                 className="form_control"
                 name="subject"
+                placeholder="Sobre o que deseja falar?"
                 required
                 value={subject}
                 onChange={(e) => {
@@ -279,6 +282,7 @@ const Contact = () => {
               id="contact-message"
               className="form_control textarea"
               name="message"
+              placeholder="Escreva sua mensagem..."
               required
               value={message}
               onChange={(e) => {

@@ -16,18 +16,29 @@ import {
 } from "react-icons/fa";
 import { BiLogoJavascript, BiLogoMongodb } from "react-icons/bi";
 import {
+  SiAmazonaws,
+  SiCloudflare,
   SiDocker,
   SiExpo,
+  SiGoogle,
   SiGoogleads,
+  SiGoogleplay,
   SiMeta,
   SiMysql,
+  SiNextdotjs,
+  SiReactquery,
   SiRedis,
+  SiRedux,
   SiSass,
   SiTailwindcss,
   SiTypescript,
   SiVuedotjs,
 } from "react-icons/si";
-import { TbBrandReactNative, TbCloudUpload } from "react-icons/tb";
+import {
+  TbArrowsExchange,
+  TbBrandReactNative,
+  TbCloudUpload,
+} from "react-icons/tb";
 
 import Work1 from "./assets/MoviesLib.webp";
 import Work2 from "./assets/ProjetoCosts.webp";
@@ -36,6 +47,7 @@ import Work4 from "./assets/SecretWord.webp";
 import Work5 from "./assets/MiniBlog.webp";
 import Work6 from "./assets/ReactGram.webp";
 import EntoeImg from "./assets/Entoe.webp";
+import SiteLouvorImg from "./assets/SiteLouvor.webp";
 import ConsultaNacionalImg from "./assets/ConsultaNacional.webp";
 import IntimaLogo from "./assets/IntimaAI.webp";
 
@@ -176,7 +188,7 @@ export const stats = [
 
   {
     id: 2,
-    no: "9",
+    no: "10",
     label: "Projetos desenvolvidos",
     title:
       "Projetos profissionais, pessoais e de estudo, incluindo aplicações web, APIs e apps mobile disponíveis na seção de projetos.",
@@ -329,38 +341,6 @@ export const skills = [
 
   {
     id: 2,
-    title: "Frameworks & Bibliotecas",
-    items: [
-      {
-        title: "React",
-        icon: <FaReact aria-hidden="true" />,
-        percentage: 100,
-      },
-      {
-        title: "React Native",
-        icon: <TbBrandReactNative aria-hidden="true" />,
-        percentage: 90,
-      },
-      {
-        title: "Laravel",
-        icon: <FaLaravel aria-hidden="true" />,
-        percentage: 90,
-      },
-      {
-        title: "Vue",
-        icon: <SiVuedotjs aria-hidden="true" />,
-        percentage: 85,
-      },
-      {
-        title: "Expo",
-        icon: <SiExpo aria-hidden="true" />,
-        percentage: 85,
-      },
-    ],
-  },
-
-  {
-    id: 3,
     title: "Web",
     items: [
       {
@@ -387,7 +367,96 @@ export const skills = [
   },
 
   {
+    id: 3,
+    title: "Frameworks & Bibliotecas",
+    items: [
+      {
+        title: "React",
+        icon: <FaReact aria-hidden="true" />,
+        percentage: 100,
+      },
+      {
+        title: "Next.js",
+        icon: <SiNextdotjs aria-hidden="true" />,
+        percentage: 70,
+      },
+      {
+        title: "React Native",
+        icon: <TbBrandReactNative aria-hidden="true" />,
+        percentage: 90,
+      },
+      {
+        title: "Expo",
+        icon: <SiExpo aria-hidden="true" />,
+        percentage: 85,
+      },
+      {
+        title: "Vue",
+        icon: <SiVuedotjs aria-hidden="true" />,
+        percentage: 85,
+      },
+      {
+        title: "Redux",
+        icon: <SiRedux aria-hidden="true" />,
+        percentage: 75,
+      },
+      {
+        title: "React Query",
+        icon: <SiReactquery aria-hidden="true" />,
+        percentage: 80,
+      },
+      {
+        title: "Laravel",
+        icon: <FaLaravel aria-hidden="true" />,
+        percentage: 90,
+      },
+    ],
+  },
+
+  {
     id: 4,
+    title: "Infra & Integrações",
+    items: [
+      {
+        title: "Inertia.js",
+        icon: <TbArrowsExchange aria-hidden="true" />,
+        percentage: 80,
+      },
+      {
+        title: "Docker",
+        icon: <SiDocker aria-hidden="true" />,
+        percentage: 75,
+      },
+      {
+        title: "AWS S3",
+        icon: <SiAmazonaws aria-hidden="true" />,
+        percentage: 70,
+      },
+      {
+        title: "Cloudflare R2",
+        icon: <SiCloudflare aria-hidden="true" />,
+        percentage: 70,
+      },
+      {
+        title: "Google OAuth",
+        icon: <SiGoogle aria-hidden="true" />,
+        percentage: 75,
+      },
+      {
+        title: "Play Billing",
+        icon: <SiGoogleplay aria-hidden="true" />,
+        percentage: 70,
+      },
+      {
+        title: "Deploy",
+        icon: <TbCloudUpload aria-hidden="true" />,
+        percentage: 65,
+      },
+    ],
+  },
+
+  {
+    id: 5,
     title: "Dados",
     items: [
       {
@@ -404,23 +473,6 @@ export const skills = [
         title: "MongoDB",
         icon: <BiLogoMongodb aria-hidden="true" />,
         percentage: 50,
-      },
-    ],
-  },
-
-  {
-    id: 5,
-    title: "Infra & Deploy",
-    items: [
-      {
-        title: "Docker",
-        icon: <SiDocker aria-hidden="true" />,
-        percentage: 75,
-      },
-      {
-        title: "Deploy",
-        icon: <TbCloudUpload aria-hidden="true" />,
-        percentage: 65,
       },
     ],
   },
@@ -456,7 +508,15 @@ export const projectGroups = [
         badge: "Atuk",
         description:
           "Plataforma de automação processual para escritórios de advocacia.",
-        techs: ["Vue", "Laravel", "Tailwind CSS", "MySQL", "Redis", "Docker"],
+        techs: [
+          "Vue",
+          "Laravel",
+          "Tailwind CSS",
+          "MySQL",
+          "Redis",
+          "AWS S3",
+          "Docker",
+        ],
         logo: IntimaLogo,
         site: "https://intima.ai",
         siteLabel: "intima.ai",
@@ -472,8 +532,10 @@ export const projectGroups = [
           "React",
           "TypeScript",
           "SCSS",
+          "Google OAuth",
           "MySQL",
           "Redis",
+          "AWS S3",
           "Docker",
         ],
         img: ConsultaNacionalImg,
@@ -502,6 +564,8 @@ export const projectGroups = [
           "Expo",
           "TypeScript",
           "Tailwind CSS",
+          "Google OAuth",
+          "Google Play Billing",
           "MySQL",
           "Redis",
           "Docker",
@@ -510,6 +574,29 @@ export const projectGroups = [
         img: EntoeImg,
         site: "https://entoe.com.br",
         siteLabel: "entoe.com.br",
+      },
+      {
+        id: 10,
+        title: "Site Louvor",
+        badge: "Full-Stack",
+        description:
+          "Projeto pessoal para o grupo de louvor da igreja local, com hinos, cifras interativas, diagramas de acordes e vozes de harmonia.",
+        techs: [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "React Query",
+          "Laravel",
+          "PostgreSQL",
+          "AWS S3",
+          "Docker",
+          "Filament",
+        ],
+        img: SiteLouvorImg,
+        site: "https://site-louvor-ipa.vercel.app",
+        siteLabel: "Acessar site",
+        github: "https://github.com/FilipeMiranda22/site-louvor-ipa",
       },
     ],
   },

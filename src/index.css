@@ -17,11 +17,6 @@
     font-size: var(--smal-font-size);
   }
 
-  .progress_circle {
-    width: 100px;
-    height: 100px;
-  }
-
   .skills_title,
   .skills_icon {
     margin-top: 20px;

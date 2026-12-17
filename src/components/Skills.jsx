@@ -33,13 +33,7 @@ const Skills = () => {
     <div className="skills_groups">
       {skills.map(({ id, title, items }) => (
         <motion.article
-          className={`skills_group${
-            items.length === 4
-              ? " skills_group--four"
-              : items.length === 5
-              ? " skills_group--five"
-              : ""
-          }`}
+          className="skills_group"
           key={id}
           variants={groupVariants}
           initial="hidden"
@@ -49,7 +43,9 @@ const Skills = () => {
           <h4 className="skills_group-title">{title}</h4>
 
           <div className="skills_container">
-            {items.map(({ title, percentage, icon }) => (
+            {[...items]
+              .sort((a, b) => b.percentage - a.percentage)
+              .map(({ title, percentage, icon }) => (
               <motion.div
                 className="progress_box"
                 key={title}
@@ -78,6 +74,7 @@ const Skills = () => {
           </div>
         </motion.article>
       ))}
+
     </div>
   );
 };

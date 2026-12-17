@@ -159,51 +159,27 @@
 }
 
 .skills_container {
-    display: grid;
-    grid-template-columns: repeat(3, 132px);
-    justify-content: start;
-    gap: 28px 20px;
-}
-
-.skills_group--four .skills_container {
-    grid-template-columns: repeat(4, 114px);
-    gap: 28px 10px;
-}
-
-.skills_group--five .skills_container {
-    grid-template-columns: repeat(5, 92px);
-    gap: 28px 6px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 28px 8px;
+    max-width: calc(5 * 116px + 4 * 8px);
 }
 
 .progress_circle {
-    width: 120px;
-    height: 120px;
-}
-
-.skills_group--four .progress_circle {
-    width: 100px;
-    height: 100px;
-}
-
-.skills_group--five .progress_circle {
-    width: 86px;
-    height: 86px;
+    flex: 0 0 110px;
+    width: 110px;
+    height: 110px;
 }
 
 .progress_box {
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 132px;
+    flex: 0 0 116px;
+    width: 116px;
+    min-width: 0;
     transform-origin: center;
-}
-
-.skills_group--four .progress_box {
-    width: 114px;
-}
-
-.skills_group--five .progress_box {
-    width: 92px;
 }
 
 .CircularProgressbar-path {
@@ -233,12 +209,12 @@
     display: flex;
     align-items: end;
     flex: 0 0 auto;
-    margin: 24px 0 0 10px;
+    margin: 20px 0 0 4px;
 }
 
 .skills_icon svg {
     color: var(--first-color);
-    font-size: var(--h3-font-size);
+    font-size: var(--small-font-size);
 }
 
 .skills_title {
@@ -246,39 +222,21 @@
     min-width: 0;
     line-height: 1.4;
     font-family: var(--body-font);
-    font-size: var(--normal-font-size);
+    font-size: var(--smaller-font-size);
     font-weight: var(--weight-500);
-    margin-top: 24px;
+    margin-top: 20px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-.skills_group--four .skills_title {
-    font-size: var(--small-font-size);
+
+@media screen and (max-width: 1200px) {
+    .skills_groups {
+        grid-template-columns: 1fr;
+    }
+
 }
-
-.skills_group--four .skills_icon {
-    margin-left: 6px;
-}
-
-.skills_group--four .skills_icon svg {
-    font-size: var(--large-font-size);
-}
-
-.skills_group--five .skills_title {
-    font-size: var(--tiny-font-size);
-}
-
-.skills_group--five .skills_icon {
-    margin-left: 3px;
-}
-
-.skills_group--five .skills_icon svg {
-    font-size: var(--small-font-size);
-}
-
-
 
 @media screen and (max-width: 1200px) {
     .skills_groups {
@@ -302,37 +260,21 @@
     }
 
     .skills_container {
-        grid-template-columns: repeat(3, 100px);
-        gap: 24px 8px;
+        gap: 24px 12px;
+        max-width: calc(5 * 112px + 4 * 12px);
     }
 
-    .skills_group--four .skills_container,
-    .skills_group--five .skills_container {
-        grid-template-columns: repeat(2, 100px);
-        gap: 24px 24px;
+    .progress_box {
+        flex-basis: 112px;
+        width: 112px;
     }
 
-    .progress_box,
-    .skills_group--four .progress_box,
-    .skills_group--five .progress_box {
-        width: 100px;
+    .skills_icon {
+        margin-left: 4px;
     }
 
-    .skills_group--five .progress_circle {
-        width: 100px;
-        height: 100px;
-    }
-
-    .skills_group--five .skills_title {
+    .skills_icon svg {
         font-size: var(--smaller-font-size);
-    }
-
-    .skills_group--five .skills_icon {
-        margin-left: 6px;
-    }
-
-    .skills_group--five .skills_icon svg {
-        font-size: var(--small-font-size);
     }
 
     .skills_title {
@@ -340,11 +282,11 @@
     }
 
     .skills_icon {
-        margin-left: 6px;
+        margin-left: 4px;
     }
 
     .skills_icon svg {
-        font-size: var(--small-font-size);
+        font-size: var(--smaller-font-size);
     }
 
     .stats_box {
@@ -363,14 +305,3 @@
         margin: 0;
     }
 }
-
-@media screen and (max-width: 400px) {
-    .skills_container,
-    .skills_group--four .skills_container,
-    .skills_group--five .skills_container {
-        grid-template-columns: repeat(2, 100px);
-        gap: 24px 16px;
-    }
-}
-
-
