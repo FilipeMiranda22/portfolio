@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="fm-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1d2c52"/>
+      <stop offset=".55" stop-color="#111a30"/>
+      <stop offset="1" stop-color="#090d17"/>
+    </linearGradient>
+    <linearGradient id="fm-ring" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6f9bff"/>
+      <stop offset="1" stop-color="#2f58d6"/>
+    </linearGradient>
+    <linearGradient id="fm-m" x1="44" y1="16" x2="44" y2="49" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8fb2ff"/>
+      <stop offset="1" stop-color="#4f7df3"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0b101b"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="url(#fm-bg)" stroke="url(#fm-ring)" stroke-width="1.5"/>
+  <path d="M12.5 15H30v5.5H18.5v8h9V34h-9v15h-6V15Z" fill="#fff"/>
+  <path d="M36.4 48.5V16.5L44.2 32.5 52 16.5v32" fill="none" stroke="url(#fm-m)" stroke-width="5.6" stroke-linejoin="bevel"/>
+</svg>
