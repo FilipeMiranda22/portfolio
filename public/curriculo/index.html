@@ -467,6 +467,25 @@
         background: var(--blue);
       }
 
+      .entry-link {
+        display: inline-block;
+        margin-top: 7px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--blue);
+        text-decoration: underline;
+        text-decoration-color: rgba(63, 107, 224, 0.45);
+        text-underline-offset: 3px;
+        transition:
+          color 0.2s ease,
+          text-decoration-color 0.2s ease;
+      }
+
+      .entry-link:hover {
+        color: var(--blue-dark);
+        text-decoration-color: currentColor;
+      }
+
       /* Projects */
       .project {
         margin-bottom: 18px;
@@ -1137,6 +1156,14 @@
                 externos.
               </li>
             </ul>
+            <a
+              class="entry-link"
+              href="/carta-recomendacao-atuk.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Ver carta de recomendação (PDF)
+              <span class="sr-only"> (abre em nova aba)</span>
+            </a>
           </article>
 
           <article class="entry">
